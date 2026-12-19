@@ -1,0 +1,22 @@
+# Contoh pemakaian di repo lain: simpan sebagai .github/workflows/oracleguard.yml
+name: OracleGuard
+on:
+  pull_request:
+    paths:
+      - "**/test_*.py"
+      - "**/*_test.py"
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # butuh riwayat git untuk membandingkan dengan cabang tujuan
+      - uses: <pemilik>/oracleguard@main   # ganti dengan repo GitHub tempat OracleGuard disimpan
+        with:
+          fail-on-weak: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oracleguard-scan
+          path: oracleguard-scan.json

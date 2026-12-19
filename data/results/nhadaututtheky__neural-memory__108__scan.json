@@ -1,0 +1,310 @@
+{
+  "summary": {
+    "n_tests": 15,
+    "n_weak": 0,
+    "weak_ratio": 0.0,
+    "mean_assertions": 1.8
+  },
+  "tests": [
+    {
+      "file": "tests/unit/test_dx_wizard.py",
+      "name": "test_check_embedding_openrouter_not_installed",
+      "start": 77,
+      "end": 92,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 3,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 90,
+          "code": "assert result[\"status\"] == \"fail\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 91,
+          "code": "assert \"not installed\" in result[\"detail\"]"
+        },
+        {
+          "kind": "STRONG",
+          "line": 92,
+          "code": "assert result[\"fix\"] == \"Run: pip install neural-memory[embeddings-openrouter]\""
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_dx_wizard.py",
+      "name": "test_check_embedding_openai_not_installed_uses_embeddings_extra",
+      "start": 94,
+      "end": 108,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 107,
+          "code": "assert result[\"status\"] == \"fail\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 108,
+          "code": "assert result[\"fix\"] == \"Run: pip install neural-memory[embeddings-openai]\""
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_dx_wizard.py",
+      "name": "test_provider_list_has_all_providers",
+      "start": 254,
+      "end": 258,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 258,
+          "code": "assert keys == {\"sentence_transformer\", \"gemini\", \"ollama\", \"openai\", \"openrouter\"}"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_dx_wizard.py",
+      "name": "test_cloud_provider_install_hints_use_embeddings_extra",
+      "start": 260,
+      "end": 265,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 264,
+          "code": "assert install_by_key[\"openai\"] == \"pip install neural-memory[embeddings-openai]\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 265,
+          "code": "assert install_by_key[\"openrouter\"] == \"pip install neural-memory[embeddings-openrouter]\""
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_dx_wizard.py",
+      "name": "test_pyproject_embedding_extras_include_cloud_sdk",
+      "start": 267,
+      "end": 280,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 3,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 274,
+          "code": "assert \"openai>=1.0\" not in embeddings"
+        },
+        {
+          "kind": "STRONG",
+          "line": 277,
+          "code": "assert \"openai>=1.0\" in embeddings_openai"
+        },
+        {
+          "kind": "STRONG",
+          "line": 280,
+          "code": "assert \"openai>=1.0\" in embeddings_openrouter"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_dx_wizard.py",
+      "name": "test_provider_metadata",
+      "start": 336,
+      "end": 343,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 4,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 339,
+          "code": "assert len(_PROVIDERS) == 5"
+        },
+        {
+          "kind": "STRONG",
+          "line": 341,
+          "code": "assert \"key\" in p"
+        },
+        {
+          "kind": "STRONG",
+          "line": 342,
+          "code": "assert \"name\" in p"
+        },
+        {
+          "kind": "STRONG",
+          "line": 343,
+          "code": "assert \"install\" in p"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_openrouter_provider_valid",
+      "start": 75,
+      "end": 81,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 81,
+          "code": "assert config.provider == \"openrouter\""
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_valid_providers",
+      "start": 725,
+      "end": 731,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 731,
+          "code": "assert s.provider == provider"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_requires_api_key",
+      "start": 970,
+      "end": 982,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 981,
+          "code": "pytest.raises(ValueError, match=\"API key\")"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_accepts_openrouter_env_key",
+      "start": 984,
+      "end": 995,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 995,
+          "code": "assert provider._api_key == \"env-openrouter-key\""
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_defaults",
+      "start": 997,
+      "end": 1003,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 1002,
+          "code": "assert provider._model == \"openai/text-embedding-3-small\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 1003,
+          "code": "assert provider._base_url == \"https://openrouter.ai/api/v1\""
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_dimension_known_model",
+      "start": 1005,
+      "end": 1013,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 1013,
+          "code": "assert provider.dimension == 1536"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_embed_with_mock_client",
+      "start": 1016,
+      "end": 1041,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 1037,
+          "code": "assert result == [0.1, 0.2, 0.3]"
+        },
+        {
+          "kind": "STRONG",
+          "line": 1038,
+          "code": "mock_client.embeddings.create.assert_called_once_with(\n            input=[\"hello\"],\n            model=\"openai/text-embedding-3-small\",\n        )"
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_openrouter_in_valid_providers",
+      "start": 1043,
+      "end": 1049,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 1049,
+          "code": "assert config.provider == \"openrouter\""
+        }
+      ]
+    },
+    {
+      "file": "tests/unit/test_embedding_provider.py",
+      "name": "test_factory_creates_openrouter_provider",
+      "start": 1051,
+      "end": 1072,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "TYPE_ONLY",
+          "line": 1069,
+          "code": "assert isinstance(provider, OpenRouterEmbedding)"
+        },
+        {
+          "kind": "STRONG",
+          "line": 1070,
+          "code": "assert provider._model == \"openai/text-embedding-3-small\""
+        }
+      ]
+    }
+  ]
+}

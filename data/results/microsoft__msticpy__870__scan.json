@@ -1,0 +1,126 @@
+{
+  "summary": {
+    "n_tests": 1,
+    "n_weak": 0,
+    "weak_ratio": 0.0,
+    "mean_assertions": 21.0
+  },
+  "tests": [
+    {
+      "file": "tests/context/test_tiprovider_kql.py",
+      "name": "test_sentinel_ti_provider",
+      "start": 221,
+      "end": 258,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 21,
+      "oracles": [
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 227,
+          "code": "check.is_not_none(result)"
+        },
+        {
+          "kind": "STRONG",
+          "line": 230,
+          "code": "check.greater_equal(1, len(ioc_lookups))"
+        },
+        {
+          "kind": "STRONG",
+          "line": 231,
+          "code": "check.equal(ioc_lookups[0][\"Provider\"], \"AzSTI\")"
+        },
+        {
+          "kind": "STRONG",
+          "line": 233,
+          "code": "check.equal(azs_result[\"Ioc\"].lower(), _IOC_URL.lower())"
+        },
+        {
+          "kind": "STRONG",
+          "line": 234,
+          "code": "check.equal(azs_result[\"IocType\"], \"url\")"
+        },
+        {
+          "kind": "STRONG",
+          "line": 235,
+          "code": "check.is_in(\"alert\", azs_result[\"Details\"][\"Action\"])"
+        },
+        {
+          "kind": "STRONG",
+          "line": 236,
+          "code": "check.equal(True, azs_result[\"Details\"][\"Active\"])"
+        },
+        {
+          "kind": "STRONG",
+          "line": 237,
+          "code": "check.equal(100, azs_result[\"Details\"][\"ConfidenceScore\"])"
+        },
+        {
+          "kind": "STRONG",
+          "line": 238,
+          "code": "check.is_in(\"Malware\", azs_result[\"Details\"][\"ThreatType\"])"
+        },
+        {
+          "kind": "TYPE_ONLY",
+          "line": 241,
+          "code": "check.is_instance(res_df, Dict)"
+        },
+        {
+          "kind": "TYPE_ONLY",
+          "line": 242,
+          "code": "check.is_instance(azs_result[\"Reference\"], str)"
+        },
+        {
+          "kind": "STRONG",
+          "line": 243,
+          "code": "check.is_true(\"ThreatIntelIndicators  | where\" in azs_result[\"Reference\"])"
+        },
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 247,
+          "code": "check.is_not_none(result)"
+        },
+        {
+          "kind": "STRONG",
+          "line": 250,
+          "code": "check.greater_equal(1, len(ioc_lookups))"
+        },
+        {
+          "kind": "STRONG",
+          "line": 251,
+          "code": "check.equal(ioc_lookups[0][\"Provider\"], \"AzSTI\")"
+        },
+        {
+          "kind": "STRONG",
+          "line": 253,
+          "code": "check.equal(azs_result[\"Ioc\"], _IOC_IP)"
+        },
+        {
+          "kind": "STRONG",
+          "line": 254,
+          "code": "check.equal(azs_result[\"IocType\"], \"ipv4\")"
+        },
+        {
+          "kind": "STRONG",
+          "line": 255,
+          "code": "check.is_in(\"alert\", azs_result[\"Details\"][\"Action\"])"
+        },
+        {
+          "kind": "STRONG",
+          "line": 256,
+          "code": "check.equal(True, azs_result[\"Details\"][\"Active\"])"
+        },
+        {
+          "kind": "STRONG",
+          "line": 257,
+          "code": "check.equal(70, azs_result[\"Details\"][\"ConfidenceScore\"])"
+        },
+        {
+          "kind": "STRONG",
+          "line": 258,
+          "code": "check.is_in(\"Malware\", azs_result[\"Details\"][\"ThreatType\"])"
+        }
+      ]
+    }
+  ]
+}

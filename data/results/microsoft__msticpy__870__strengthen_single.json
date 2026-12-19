@@ -1,0 +1,35 @@
+{
+  "repo": "workspace/microsoft__msticpy",
+  "base": "og-base-870",
+  "head": "og-pr-870",
+  "mode": "single",
+  "model": "sonnet",
+  "tests": [
+    {
+      "test": "test_sentinel_ti_provider",
+      "file": "tests/context/test_tiprovider_kql.py",
+      "label": "STRONG",
+      "mode": "single",
+      "score_before": 0.088,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.088,
+          "problem": "Mutation score is 0.088, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 124: `return self.lookup_item(`  ->  `end=None,`\n- line 124: `return self.lookup_item(`  ->  ``\n- line 124: `return self.lookup_item(`  ->  ``\n- line 124: `return self.lookup_item(`  ->  ``\n- line 124: `return self.lookup_item(`  ->  ``\n- line 124: `return self.lookup_item(`  ->  ``\n- line 124: `return self.lookup_item(`  ->  ``\n- line 124: `return self.lookup_item(`  ->  `)`\n- line 230: `if \"ThreatType\" not in data_result.columns and \"Data\" in data_result.columns:`  ->  `if \"ThreatType\" not in data_result.columns or \"Data\" in data_result.columns:`\n- line 230: `if \"ThreatType\" not in data_result.columns and \"Data\" in data_result.columns:`  ->  `if \"XXThreatTypeXX\" not in data_result.columns and \"Data\" in data_result.columns:`",
+          "code": "def test_sentinel_ti_provider(ti_lookup):\n    \"\"\"Test TI provider queries.\"\"\"\n    end = datetime(2019, 8, 5, 22, 59, 59, 809000)\n    start = datetime(2019, 8, 5, 22, 16, 16, 574000)\n\n    result = ti_lookup.lookup_ioc(ioc=_IOC_URL, start=start, end=end)\n    assert result is not None\n    ioc_lookups = result.to_dict(orient=\"records\")\n\n    assert len(ioc_lookups) == 1\n    azs_result = ioc_lookups[0]\n    assert azs_result[\"Provider\"] == \"AzSTI\"\n    assert azs_result[\"Ioc\"].lower() == _IOC_URL.lower()\n    assert azs_result[\"IocType\"] == \"url\"\n    assert \"alert\" in azs_result[\"Details\"][\"Action\"]\n    assert azs_result[\"Details\"][\"Active\"] == True  # noqa: E712\n    assert azs_result[\"Details\"][\"ConfidenceScore\"] == 100\n    assert \"Malware\" in azs_result[\"Details\"][\"ThreatType\"]\n\n    res_df = azs_result[\"RawResult\"]\n    assert isinstance(res_df, Dict)\n    assert isinstance(azs_result[\"Reference\"], str)\n    assert \"ThreatIntelIndicators  | where\" in azs_result[\"Reference\"]\n\n    # IP Lookups\n    result = ti_lookup.lookup_ioc(ioc=_IOC_IP, start=start, end=end)\n    assert result is not None\n    ioc_lookups = result.to_dict(orient=\"records\")\n\n    assert len(ioc_lookups) == 1\n    azs_result = ioc_lookups[0]\n    assert azs_result[\"Provider\"] == \"AzSTI\"\n    assert azs_result[\"Ioc\"] == _IOC_IP\n    assert azs_result[\"IocType\"] == \"ipv4\"\n    assert \"alert\" in azs_result[\"Details\"][\"Action\"]\n    assert azs_result[\"Details\"][\"Active\"] == True  # noqa: E712\n    assert azs_result[\"Details\"][\"ConfidenceScore\"] == 70\n    assert \"Malware\" in azs_result[\"Details\"][\"ThreatType\"]\n    assert isinstance(azs_result[\"RawResult\"], Dict)\n    assert isinstance(azs_result[\"Reference\"], str)\n    assert \"ThreatIntelIndicators  | where\" in azs_result[\"Reference\"]"
+        }
+      ],
+      "score_after": 0.088,
+      "best_code": "def test_sentinel_ti_provider(ti_lookup):\n    \"\"\"Test TI provider queries.\"\"\"\n    end = datetime(2019, 8, 5, 22, 59, 59, 809000)\n    start = datetime(2019, 8, 5, 22, 16, 16, 574000)\n\n    result = ti_lookup.lookup_ioc(ioc=_IOC_URL, start=start, end=end)\n    assert result is not None\n    ioc_lookups = result.to_dict(orient=\"records\")\n\n    assert len(ioc_lookups) == 1\n    azs_result = ioc_lookups[0]\n    assert azs_result[\"Provider\"] == \"AzSTI\"\n    assert azs_result[\"Ioc\"].lower() == _IOC_URL.lower()\n    assert azs_result[\"IocType\"] == \"url\"\n    assert \"alert\" in azs_result[\"Details\"][\"Action\"]\n    assert azs_result[\"Details\"][\"Active\"] == True  # noqa: E712\n    assert azs_result[\"Details\"][\"ConfidenceScore\"] == 100\n    assert \"Malware\" in azs_result[\"Details\"][\"ThreatType\"]\n\n    res_df = azs_result[\"RawResult\"]\n    assert isinstance(res_df, Dict)\n    assert isinstance(azs_result[\"Reference\"], str)\n    assert \"ThreatIntelIndicators  | where\" in azs_result[\"Reference\"]\n\n    # IP Lookups\n    result = ti_lookup.lookup_ioc(ioc=_IOC_IP, start=start, end=end)\n    assert result is not None\n    ioc_lookups = result.to_dict(orient=\"records\")\n\n    assert len(ioc_lookups) == 1\n    azs_result = ioc_lookups[0]\n    assert azs_result[\"Provider\"] == \"AzSTI\"\n    assert azs_result[\"Ioc\"] == _IOC_IP\n    assert azs_result[\"IocType\"] == \"ipv4\"\n    assert \"alert\" in azs_result[\"Details\"][\"Action\"]\n    assert azs_result[\"Details\"][\"Active\"] == True  # noqa: E712\n    assert azs_result[\"Details\"][\"ConfidenceScore\"] == 70\n    assert \"Malware\" in azs_result[\"Details\"][\"ThreatType\"]\n    assert isinstance(azs_result[\"RawResult\"], Dict)\n    assert isinstance(azs_result[\"Reference\"], str)\n    assert \"ThreatIntelIndicators  | where\" in azs_result[\"Reference\"]",
+      "status": "gagal",
+      "tokens_in": 119703,
+      "tokens_out": 1655,
+      "cost_usd": 0.45800759999999996,
+      "tokens_in_raw": 4,
+      "tokens_cache_read": 9576,
+      "tokens_cache_creation": 110123,
+      "n_calls": 1
+    }
+  ]
+}

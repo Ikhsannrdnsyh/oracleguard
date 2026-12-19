@@ -1,0 +1,419 @@
+{
+  "repo": "workspace/Nicxe__f1_sensor",
+  "base": "og-base-80",
+  "head": "og-pr-80",
+  "mode": "loop",
+  "model": "sonnet",
+  "tests": [
+    {
+      "test": "test_race_week_sensor_is_on",
+      "file": "tests/test_binary_sensors.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.426,
+          "problem": "Mutation score is 0.426, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 50: `super().__init__(coordinator, name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, None, unique_id, entry_id, device_name)`\n- line 50: `super().__init__(coordinator, name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, name, None, entry_id, device_name)`\n- line 50: `super().__init__(coordinator, name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, name, unique_id, None, device_name)`\n- line 50: `super().__init__(coordinator, name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, name, unique_id, entry_id, None)`\n- line 51: `self._attr_icon = \"mdi:calendar-range\"`  ->  `self._attr_icon = None`\n- line 51: `self._attr_icon = \"mdi:calendar-range\"`  ->  `self._attr_icon = \"XXmdi:calendar-rangeXX\"`\n- line 51: `self._attr_icon = \"mdi:calendar-range\"`  ->  `self._attr_icon = \"MDI:CALENDAR-RANGE\"`\n- line 52: `self._attr_device_class = BinarySensorDeviceClass.OCCUPANCY`  ->  `self._attr_device_class = None`\n- line 59: `races = data.get(\"MRData\", {}).get(\"RaceTable\", {}).get(\"Races\", [])`  ->  `races = data.get(\"MRData\", {}).get(\"RaceTable\", ).get(\"Races\", [])`\n- line 59: `races = data.get(\"MRData\", {}).get(\"RaceTable\", {}).get(\"Races\", [])`  ->  `races = data.get(\"MRData\", None).get(\"RaceTable\", {}).get(\"Races\", [])`",
+          "code": "def test_race_week_sensor_is_on():\n    future = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=2)\n    data = {\n        \"MRData\": {\n            \"RaceTable\": {\n                \"Races\": [\n                    {\n                        \"date\": future.date().isoformat(),\n                        \"time\": future.time().isoformat().split(\"+\")[0] + \"Z\",\n                        \"Circuit\": {\"Location\": {\"lat\": \"0\", \"long\": \"0\"}},\n                    }\n                ]\n            }\n        }\n    }\n    sensor = binary.F1RaceWeekSensor(DummyCoord(data), \"n\", \"u\", \"e\", \"d\")\n    # The race is 2 days ahead; only a Tuesday race (today is Sunday) is outside\n    # the window, which currently also includes the following Monday.\n    assert sensor.is_on is (future.weekday() != 1)\n    attrs = sensor.extra_state_attributes\n    assert attrs == {\"days_until_next_race\": 2, \"next_race_name\": None}"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\nfuture = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=2)\ndata = {'MRData': {'RaceTable': {'Races': [{'date': future.date().isoformat(), 'time': future.time().isoformat().split('+')[0] + 'Z', 'Circuit': {'Location': {'lat': '0', 'long': '0'}}}]}}}\nbinary.F1RaceWeekSensor(DummyCoord(data), 'n', 'u', 'e', 'd')\nattrs = sensor.extra_state_attributes",
+          "code": "def test_race_week_sensor_is_on():\n    future = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=2)\n    data = {\n        \"MRData\": {\n            \"RaceTable\": {\n                \"Races\": [\n                    {\n                        \"date\": future.date().isoformat(),\n                        \"time\": future.time().isoformat().split(\"+\")[0] + \"Z\",\n                        \"Circuit\": {\"Location\": {\"lat\": \"0\", \"long\": \"0\"}},\n                    }\n                ]\n            }\n        }\n    }\n    sensor = binary.F1RaceWeekSensor(DummyCoord(data), \"n\", \"u\", \"e\", \"d\")\n    # The race is 2 days ahead; only a Tuesday race (today is Sunday) is outside\n    # the window, which currently also includes the following Monday.\n    assert sensor.is_on is (future.weekday() != 1)\n    attrs = sensor.extra_state_attributes\n    assert attrs == {\"days_until_next_race\": 2, \"next_race_name\": None}\n    assert sensor._attr_name == \"n\"\n    assert sensor._attr_unique_id == \"u\"\n    assert sensor._attr_icon == \"mdi:calendar-range\"\n    assert sensor._attr_device_class == binary.BinarySensorDeviceClass.OCCUPANCY\n    device_info = sensor.device_info\n    assert {identifier[1] for identifier in device_info[\"identifiers\"]} == {\"e\"}\n    assert device_info[\"name\"] == \"d\""
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.426,
+          "problem": "Mutation score is 0.426, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 50: `super().__init__(coordinator, name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, None, unique_id, entry_id, device_name)`\n- line 50: `super().__init__(coordinator, name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, name, None, entry_id, device_name)`\n- line 50: `super().__init__(coordinator, name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, name, unique_id, None, device_name)`\n- line 50: `super().__init__(coordinator, name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, name, unique_id, entry_id, None)`\n- line 51: `self._attr_icon = \"mdi:calendar-range\"`  ->  `self._attr_icon = None`\n- line 51: `self._attr_icon = \"mdi:calendar-range\"`  ->  `self._attr_icon = \"XXmdi:calendar-rangeXX\"`\n- line 51: `self._attr_icon = \"mdi:calendar-range\"`  ->  `self._attr_icon = \"MDI:CALENDAR-RANGE\"`\n- line 52: `self._attr_device_class = BinarySensorDeviceClass.OCCUPANCY`  ->  `self._attr_device_class = None`\n- line 59: `races = data.get(\"MRData\", {}).get(\"RaceTable\", {}).get(\"Races\", [])`  ->  `races = data.get(\"MRData\", {}).get(\"RaceTable\", ).get(\"Races\", [])`\n- line 59: `races = data.get(\"MRData\", {}).get(\"RaceTable\", {}).get(\"Races\", [])`  ->  `races = data.get(\"MRData\", None).get(\"RaceTable\", {}).get(\"Races\", [])`",
+          "code": "def test_race_week_sensor_is_on():\n    future = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=2)\n    data = {\n        \"MRData\": {\n            \"RaceTable\": {\n                \"Races\": [\n                    {\n                        \"date\": future.date().isoformat(),\n                        \"time\": future.time().isoformat().split(\"+\")[0] + \"Z\",\n                        \"Circuit\": {\"Location\": {\"lat\": \"0\", \"long\": \"0\"}},\n                    }\n                ]\n            }\n        }\n    }\n    sensor = binary.F1RaceWeekSensor(DummyCoord(data), \"n\", \"u\", \"e\", \"d\")\n    # The race is 2 days ahead, so only a Tuesday race (today is Sunday) falls\n    # outside the current window, which also includes the following Monday.\n    assert sensor.is_on is (future.weekday() != 1)\n    attrs = sensor.extra_state_attributes\n    assert attrs == {\"days_until_next_race\": 2, \"next_race_name\": None}"
+        }
+      ],
+      "score_after": 0.426,
+      "best_code": "def test_race_week_sensor_is_on():\n    future = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=2)\n    data = {\n        \"MRData\": {\n            \"RaceTable\": {\n                \"Races\": [\n                    {\n                        \"date\": future.date().isoformat(),\n                        \"time\": future.time().isoformat().split(\"+\")[0] + \"Z\",\n                        \"Circuit\": {\"Location\": {\"lat\": \"0\", \"long\": \"0\"}},\n                    }\n                ]\n            }\n        }\n    }\n    sensor = binary.F1RaceWeekSensor(DummyCoord(data), \"n\", \"u\", \"e\", \"d\")\n    # The race is 2 days ahead; only a Tuesday race (today is Sunday) is outside\n    # the window, which currently also includes the following Monday.\n    assert sensor.is_on is (future.weekday() != 1)\n    attrs = sensor.extra_state_attributes\n    assert attrs == {\"days_until_next_race\": 2, \"next_race_name\": None}",
+      "status": "membaik",
+      "tokens_in": 19237,
+      "tokens_out": 3945,
+      "cost_usd": 0.063814,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 13480,
+      "tokens_cache_creation": 5751,
+      "n_calls": 3
+    },
+    {
+      "test": "test_red_flag_during_vsc",
+      "file": "tests/test_flag_safety.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.469,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.484,
+          "problem": "Mutation score is 0.484, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 702: `self.track_red: bool = False`  ->  `self.track_red: bool = None`\n- line 702: `self.track_red: bool = False`  ->  `self.track_red: bool = True`\n- line 703: `self.vsc_active: bool = False`  ->  `self.vsc_active: bool = None`\n- line 703: `self.vsc_active: bool = False`  ->  `self.vsc_active: bool = True`\n- line 705: `self.state: str = \"green\"`  ->  `self.state: str = None`\n- line 705: `self.state: str = \"green\"`  ->  `self.state: str = \"XXgreenXX\"`\n- line 705: `self.state: str = \"green\"`  ->  `self.state: str = \"GREEN\"`\n- line 711: `if cat == \"Flag\" and msg.get(\"Flag\") == \"RED\" and msg.get(\"Scope\") == \"Track\":`  ->  `if cat == \"Flag\" and msg.get(\"Flag\") == \"RED\" or msg.get(\"Scope\") == \"Track\":`\n- line 711: `if cat == \"Flag\" and msg.get(\"Flag\") == \"RED\" and msg.get(\"Scope\") == \"Track\":`  ->  `if cat == \"Flag\" or msg.get(\"Flag\") == \"RED\" and msg.get(\"Scope\") == \"Track\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"SafetyCar\" or msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`",
+          "code": "def test_red_flag_during_vsc():\n    msgs = _load_msgs(\"flag_red_mid_vsc.json\")\n    sm = FlagStateMachine()\n    for msg in msgs:\n        sm.handle_message(msg)\n    assert sm.state == \"red\"\n    assert sm.track_red is True\n    assert sm.vsc_active is False\n    assert sm.active_yellow_sectors == set()\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": 0.391,
+          "problem": "Mutation score is 0.391, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat != \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"XXSafetyCarXX\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"safetycar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"SAFETYCAR\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"SafetyCar\" and msg.get(None) == \"VIRTUAL SAFETY CAR\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"SafetyCar\" and msg.get(\"XXModeXX\") == \"VIRTUAL SAFETY CAR\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"SafetyCar\" and msg.get(\"mode\") == \"VIRTUAL SAFETY CAR\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"SafetyCar\" and msg.get(\"MODE\") == \"VIRTUAL SAFETY CAR\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"XXVIRTUAL SAFETY CARXX\":`\n- line 717: `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"VIRTUAL SAFETY CAR\":`  ->  `elif cat == \"SafetyCar\" and msg.get(\"Mode\") == \"virtual safety car\":`",
+          "code": "def test_red_flag_during_vsc():\n    msgs = _load_msgs(\"flag_red_mid_vsc.json\")\n    sm = FlagStateMachine()\n    for msg in msgs:\n        sm.handle_message(msg)\n    assert sm.state == \"red\"\n    assert sm.track_red is True\n    assert sm.vsc_active is False\n    assert sm.active_yellow_sectors == set()\n    # Initial state of a new machine\n    assert FlagStateMachine().state == \"green\"\n    assert FlagStateMachine().track_red is False\n    assert FlagStateMachine().vsc_active is False\n    # A track-wide flag other than RED must not raise the red flag\n    assert (\n        FlagStateMachine().handle_message(\n            {\"Category\": \"Flag\", \"Flag\": \"YELLOW\", \"Scope\": \"Track\"}\n        )\n        == \"green\"\n    )\n    # A full safety car is not a virtual safety car\n    assert (\n        FlagStateMachine().handle_message(\n            {\"Category\": \"SafetyCar\", \"Mode\": \"SAFETY CAR\", \"Status\": \"DEPLOYED\"}\n        )\n        == \"green\"\n    )\n"
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "score": 0.85,
+          "problem": null,
+          "code": "def test_red_flag_during_vsc():\n    msgs = _load_msgs(\"flag_red_mid_vsc.json\")\n    sm = FlagStateMachine()\n    for msg in msgs:\n        sm.handle_message(msg)\n    assert sm.state == \"red\"\n    assert sm.track_red is True\n    assert sm.vsc_active is False\n    assert sm.active_yellow_sectors == set()\n    # Initial state of a new machine\n    assert (fresh := FlagStateMachine()).state == \"green\"\n    assert fresh.track_red is False\n    assert fresh.vsc_active is False\n    assert fresh.active_yellow_sectors == set()\n    # A track-wide yellow is neither a red flag nor a sector yellow\n    assert (\n        FlagStateMachine().handle_message(\n            {\"Category\": \"Flag\", \"Flag\": \"YELLOW\", \"Scope\": \"Track\"}\n        )\n        == \"green\"\n    )\n    # A full safety car is not a virtual safety car\n    assert (\n        FlagStateMachine().handle_message(\n            {\"Category\": \"SafetyCar\", \"Mode\": \"SAFETY CAR\", \"Status\": \"DEPLOYED\"}\n        )\n        == \"green\"\n    )\n    # A virtual safety car deployment activates VSC, and ENDED returns to green\n    assert (\n        (vsc := FlagStateMachine()).handle_message(\n            {\n                \"Category\": \"SafetyCar\",\n                \"Mode\": \"VIRTUAL SAFETY CAR\",\n                \"Status\": \"DEPLOYED\",\n            }\n        )\n        == \"vsc\"\n    )\n    assert vsc.vsc_active is True\n    assert vsc.track_red is False\n    assert (\n        vsc.handle_message(\n            {\n                \"Category\": \"SafetyCar\",\n                \"Mode\": \"VIRTUAL SAFETY CAR\",\n                \"Status\": \"ENDED\",\n            }\n        )\n        == \"green\"\n    )\n    assert vsc.vsc_active is False\n    # Sector yellows are tracked until the sector is cleared\n    assert (\n        (yellow := FlagStateMachine()).handle_message(\n            {\"Category\": \"Flag\", \"Flag\": \"YELLOW\", \"Scope\": \"Sector\", \"Sector\": \"3\"}\n        )\n        == \"yellow\"\n    )\n    assert yellow.active_yellow_sectors == {3}\n    assert (\n        yellow.handle_message(\n            {\"Category\": \"Flag\", \"Flag\": \"CLEAR\", \"Scope\": \"Sector\", \"Sector\": \"3\"}\n        )\n        == \"green\"\n    )\n    assert yellow.active_yellow_sectors == set()\n"
+        }
+      ],
+      "score_after": 0.85,
+      "best_code": "def test_red_flag_during_vsc():\n    msgs = _load_msgs(\"flag_red_mid_vsc.json\")\n    sm = FlagStateMachine()\n    for msg in msgs:\n        sm.handle_message(msg)\n    assert sm.state == \"red\"\n    assert sm.track_red is True\n    assert sm.vsc_active is False\n    assert sm.active_yellow_sectors == set()\n    # Initial state of a new machine\n    assert (fresh := FlagStateMachine()).state == \"green\"\n    assert fresh.track_red is False\n    assert fresh.vsc_active is False\n    assert fresh.active_yellow_sectors == set()\n    # A track-wide yellow is neither a red flag nor a sector yellow\n    assert (\n        FlagStateMachine().handle_message(\n            {\"Category\": \"Flag\", \"Flag\": \"YELLOW\", \"Scope\": \"Track\"}\n        )\n        == \"green\"\n    )\n    # A full safety car is not a virtual safety car\n    assert (\n        FlagStateMachine().handle_message(\n            {\"Category\": \"SafetyCar\", \"Mode\": \"SAFETY CAR\", \"Status\": \"DEPLOYED\"}\n        )\n        == \"green\"\n    )\n    # A virtual safety car deployment activates VSC, and ENDED returns to green\n    assert (\n        (vsc := FlagStateMachine()).handle_message(\n            {\n                \"Category\": \"SafetyCar\",\n                \"Mode\": \"VIRTUAL SAFETY CAR\",\n                \"Status\": \"DEPLOYED\",\n            }\n        )\n        == \"vsc\"\n    )\n    assert vsc.vsc_active is True\n    assert vsc.track_red is False\n    assert (\n        vsc.handle_message(\n            {\n                \"Category\": \"SafetyCar\",\n                \"Mode\": \"VIRTUAL SAFETY CAR\",\n                \"Status\": \"ENDED\",\n            }\n        )\n        == \"green\"\n    )\n    assert vsc.vsc_active is False\n    # Sector yellows are tracked until the sector is cleared\n    assert (\n        (yellow := FlagStateMachine()).handle_message(\n            {\"Category\": \"Flag\", \"Flag\": \"YELLOW\", \"Scope\": \"Sector\", \"Sector\": \"3\"}\n        )\n        == \"yellow\"\n    )\n    assert yellow.active_yellow_sectors == {3}\n    assert (\n        yellow.handle_message(\n            {\"Category\": \"Flag\", \"Flag\": \"CLEAR\", \"Scope\": \"Sector\", \"Sector\": \"3\"}\n        )\n        == \"green\"\n    )\n    assert yellow.active_yellow_sectors == set()\n",
+      "status": "berhasil",
+      "tokens_in": 21814,
+      "tokens_out": 3143,
+      "cost_usd": 0.06320819999999999,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 14222,
+      "tokens_cache_creation": 7586,
+      "n_calls": 3
+    },
+    {
+      "test": "test_sector_clear_does_not_cancel_track_red",
+      "file": "tests/test_flag_state.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.438,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "score": 0.521,
+          "problem": null,
+          "code": "def test_sector_clear_does_not_cancel_track_red():\n    fs = FlagState()\n    red_result = fs.apply({\"category\": \"Flag\", \"flag\": \"RED\", \"scope\": \"Track\"})\n    clear_result = fs.apply({\"category\": \"Flag\", \"flag\": \"CLEAR\", \"scope\": \"Sector\", \"sector\": 1})\n    assert red_result == \"red\"\n    assert clear_result is None\n    assert fs.track_red is True\n    assert fs.vsc_active is False\n    assert fs.active_yellows == set()\n    assert fs.state == \"red\"\n"
+        }
+      ],
+      "score_after": 0.521,
+      "best_code": "def test_sector_clear_does_not_cancel_track_red():\n    fs = FlagState()\n    red_result = fs.apply({\"category\": \"Flag\", \"flag\": \"RED\", \"scope\": \"Track\"})\n    clear_result = fs.apply({\"category\": \"Flag\", \"flag\": \"CLEAR\", \"scope\": \"Sector\", \"sector\": 1})\n    assert red_result == \"red\"\n    assert clear_result is None\n    assert fs.track_red is True\n    assert fs.vsc_active is False\n    assert fs.active_yellows == set()\n    assert fs.state == \"red\"\n",
+      "status": "berhasil",
+      "tokens_in": 6294,
+      "tokens_out": 356,
+      "cost_usd": 0.0041932,
+      "tokens_in_raw": 2,
+      "tokens_cache_read": 6292,
+      "tokens_cache_creation": 0,
+      "n_calls": 1
+    },
+    {
+      "test": "test_parse_offset_and_to_utc",
+      "file": "tests/test_helpers_and_rc.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.357,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.385,
+          "problem": "Mutation score is 0.385, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if (offset_str.startswith(\"-\")) and False else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = +1 if offset_str.startswith(\"-\") else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -2 if offset_str.startswith(\"-\") else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if offset_str.startswith(\"XX-XX\") else 1`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.lstrip(None).split(\":\")]`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.rstrip(\"+-\").split(\":\")]`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.lstrip(\"XX+-XX\").split(\":\")]`\n- line 9: `return sign * timedelta(hours=h, minutes=m, seconds=s)`  ->  `return sign * timedelta(hours=h, minutes=m, )`",
+          "code": "def test_parse_offset_and_to_utc():\n    delta = helpers.parse_offset(\"+01:30:00\")\n    assert delta == helpers.timedelta(hours=1, minutes=30)\n    dt = helpers.to_utc(\"2025-01-01T12:00:00\", \"+01:00:00\")\n    assert dt.isoformat() == \"2025-01-01T11:00:00+00:00\"\n    assert dt.utcoffset().total_seconds() == 0\n"
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "score": 0.929,
+          "problem": null,
+          "code": "def test_parse_offset_and_to_utc():\n    delta = helpers.parse_offset(\"+01:30:00\")\n    assert delta == helpers.timedelta(hours=1, minutes=30)\n    assert helpers.parse_offset(\"-01:30:45\") == -helpers.timedelta(hours=1, minutes=30, seconds=45)\n    dt = helpers.to_utc(\"2025-01-01T12:00:00\", \"+01:00:00\")\n    assert dt.isoformat() == \"2025-01-01T11:00:00+00:00\"\n"
+        }
+      ],
+      "score_after": 0.929,
+      "best_code": "def test_parse_offset_and_to_utc():\n    delta = helpers.parse_offset(\"+01:30:00\")\n    assert delta == helpers.timedelta(hours=1, minutes=30)\n    assert helpers.parse_offset(\"-01:30:45\") == -helpers.timedelta(hours=1, minutes=30, seconds=45)\n    dt = helpers.to_utc(\"2025-01-01T12:00:00\", \"+01:00:00\")\n    assert dt.isoformat() == \"2025-01-01T11:00:00+00:00\"\n",
+      "status": "berhasil",
+      "tokens_in": 11032,
+      "tokens_out": 1074,
+      "cost_usd": 0.0198692,
+      "tokens_in_raw": 4,
+      "tokens_cache_read": 8972,
+      "tokens_cache_creation": 2056,
+      "n_calls": 2
+    },
+    {
+      "test": "test_find_next_session",
+      "file": "tests/test_helpers_and_rc.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.222,
+          "problem": "Mutation score is 0.222, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if (offset_str.startswith(\"-\")) and False else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if (offset_str.startswith(\"-\")) or True else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = +1 if offset_str.startswith(\"-\") else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -2 if offset_str.startswith(\"-\") else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if offset_str.startswith(\"XX-XX\") else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if offset_str.startswith(\"-\") else 2`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.lstrip(None).split(\":\")]`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.rstrip(\"+-\").split(\":\")]`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.lstrip(\"XX+-XX\").split(\":\")]`\n- line 9: `return sign * timedelta(hours=h, minutes=m, seconds=s)`  ->  `return sign * timedelta(minutes=m, seconds=s)`",
+          "code": "def test_find_next_session():\n    data = {\n        \"Meetings\": [\n            {\n                \"Sessions\": [\n                    {\n                        \"StartDate\": \"2099-05-01T10:00:00\",\n                        \"EndDate\": \"2099-05-01T11:00:00\",\n                        \"GmtOffset\": \"+00:00:00\",\n                        \"Key\": \"FP1\",\n                    }\n                ],\n                \"Key\": \"R1\",\n            }\n        ]\n    }\n    meeting, session = helpers.find_next_session(data)\n    assert meeting is data[\"Meetings\"][0]\n    assert session is data[\"Meetings\"][0][\"Sessions\"][0]\n    assert meeting[\"Key\"] == \"R1\"\n    assert session[\"Key\"] == \"FP1\"\n    assert session[\"start_utc\"] == \"2099-05-01T10:00:00+00:00\"\n    assert session[\"end_utc\"] == \"2099-05-01T11:00:00+00:00\"\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": 0.286,
+          "problem": "Mutation score is 0.286, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if (offset_str.startswith(\"-\")) and False else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if (offset_str.startswith(\"-\")) or True else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = +1 if offset_str.startswith(\"-\") else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -2 if offset_str.startswith(\"-\") else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if offset_str.startswith(\"XX-XX\") else 1`\n- line 7: `sign = -1 if offset_str.startswith(\"-\") else 1`  ->  `sign = -1 if offset_str.startswith(\"-\") else 2`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.lstrip(None).split(\":\")]`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.rstrip(\"+-\").split(\":\")]`\n- line 8: `h, m, s = [int(x) for x in offset_str.lstrip(\"+-\").split(\":\")]`  ->  `h, m, s = [int(x) for x in offset_str.lstrip(\"XX+-XX\").split(\":\")]`\n- line 9: `return sign * timedelta(hours=h, minutes=m, seconds=s)`  ->  `return sign * timedelta(minutes=m, seconds=s)`",
+          "code": "def test_find_next_session():\n    data = {\n        \"Meetings\": [\n            {\n                \"Sessions\": [\n                    {\n                        \"StartDate\": \"2099-05-01T10:00:00\",\n                        \"EndDate\": \"2099-05-01T11:00:00\",\n                        \"GmtOffset\": \"+00:00:00\",\n                        \"Key\": \"FP1\",\n                    }\n                ],\n                \"Key\": \"R1\",\n            }\n        ]\n    }\n    meeting, session = helpers.find_next_session(data)\n    assert meeting is data[\"Meetings\"][0]\n    assert session is data[\"Meetings\"][0][\"Sessions\"][0]\n    assert meeting[\"Key\"] == \"R1\"\n    assert session == {\n        \"StartDate\": \"2099-05-01T10:00:00\",\n        \"EndDate\": \"2099-05-01T11:00:00\",\n        \"GmtOffset\": \"+00:00:00\",\n        \"Key\": \"FP1\",\n        \"start_utc\": \"2099-05-01T10:00:00+00:00\",\n        \"end_utc\": \"2099-05-01T11:00:00+00:00\",\n    }\n"
+        },
+        {
+          "round": 3,
+          "ok": true,
+          "score": 0.531,
+          "problem": null,
+          "code": "def test_find_next_session():\n    data = {\n        \"Meetings\": [\n            {\n                \"Sessions\": [\n                    {\n                        \"StartDate\": \"2099-05-01T10:00:00\",\n                        \"EndDate\": \"2099-05-01T11:00:00\",\n                        \"GmtOffset\": \"+00:00:00\",\n                        \"Key\": \"FP1\",\n                    }\n                ],\n                \"Key\": \"R1\",\n            }\n        ]\n    }\n    meeting, session = helpers.find_next_session(data)\n    assert meeting is data[\"Meetings\"][0]\n    assert session is data[\"Meetings\"][0][\"Sessions\"][0]\n    assert meeting[\"Key\"] == \"R1\"\n    assert session == {\n        \"StartDate\": \"2099-05-01T10:00:00\",\n        \"EndDate\": \"2099-05-01T11:00:00\",\n        \"GmtOffset\": \"+00:00:00\",\n        \"Key\": \"FP1\",\n        \"start_utc\": \"2099-05-01T10:00:00+00:00\",\n        \"end_utc\": \"2099-05-01T11:00:00+00:00\",\n    }\n    assert (\n        helpers.to_utc(\"2099-05-01T10:00:00\", \"-02:30:15\").isoformat()\n        == \"2099-05-01T12:30:15+00:00\"\n    )\n    assert (\n        helpers.to_utc(\"2099-05-01T10:00:00\", \"+02:30:15\").isoformat()\n        == \"2099-05-01T07:29:45+00:00\"\n    )\n"
+        }
+      ],
+      "score_after": 0.531,
+      "best_code": "def test_find_next_session():\n    data = {\n        \"Meetings\": [\n            {\n                \"Sessions\": [\n                    {\n                        \"StartDate\": \"2099-05-01T10:00:00\",\n                        \"EndDate\": \"2099-05-01T11:00:00\",\n                        \"GmtOffset\": \"+00:00:00\",\n                        \"Key\": \"FP1\",\n                    }\n                ],\n                \"Key\": \"R1\",\n            }\n        ]\n    }\n    meeting, session = helpers.find_next_session(data)\n    assert meeting is data[\"Meetings\"][0]\n    assert session is data[\"Meetings\"][0][\"Sessions\"][0]\n    assert meeting[\"Key\"] == \"R1\"\n    assert session == {\n        \"StartDate\": \"2099-05-01T10:00:00\",\n        \"EndDate\": \"2099-05-01T11:00:00\",\n        \"GmtOffset\": \"+00:00:00\",\n        \"Key\": \"FP1\",\n        \"start_utc\": \"2099-05-01T10:00:00+00:00\",\n        \"end_utc\": \"2099-05-01T11:00:00+00:00\",\n    }\n    assert (\n        helpers.to_utc(\"2099-05-01T10:00:00\", \"-02:30:15\").isoformat()\n        == \"2099-05-01T12:30:15+00:00\"\n    )\n    assert (\n        helpers.to_utc(\"2099-05-01T10:00:00\", \"+02:30:15\").isoformat()\n        == \"2099-05-01T07:29:45+00:00\"\n    )\n",
+      "status": "berhasil",
+      "tokens_in": 122609,
+      "tokens_out": 3604,
+      "cost_usd": 0.4909311,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 9111,
+      "tokens_cache_creation": 113492,
+      "n_calls": 3
+    },
+    {
+      "test": "test_clean_rc_dict_and_bytes",
+      "file": "tests/test_helpers_and_rc.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.092,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.278,
+          "problem": "Mutation score is 0.278, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 53: `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"Z\"`  ->  `return (t0 - dt.timedelta(milliseconds=raw)).isoformat() + \"Z\"`\n- line 53: `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"Z\"`  ->  `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"XXZXX\"`\n- line 53: `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"Z\"`  ->  `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"z\"`\n- line 54: `return dparse.parse(raw).isoformat()`  ->  `return dparse.parse(None).isoformat()`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", data.get(None))`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", data.get(\"XXCategoryXX\"))`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", data.get(\"category\"))`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", data.get(\"CATEGORY\"))`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", None)`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", )`",
+          "code": "def test_clean_rc_dict_and_bytes():\n    msg = {\"m\": 2, \"f\": 4, \"s\": 0, \"utc\": \"2025-01-01T00:00:00Z\"}\n    clean = rc.clean_rc(msg, datetime.datetime.utcnow())\n    assert set(clean) == {\"category\", \"flag\", \"scope\", \"sector\", \"message\", \"utc\"}\n    assert clean[\"category\"] == rc.CATEGORY_MAP.get(2, 2)\n    assert clean[\"flag\"] == \"RED\"\n    assert clean[\"scope\"] == rc.SCOPE_MAP.get(0, 0)\n    assert clean[\"sector\"] is None\n    assert clean[\"message\"] is None\n\n    payload = gzip.compress(b'{\"m\":2,\"f\":1,\"s\":0,\"utc\":0}')\n    clean_b = rc.clean_rc(payload, datetime.datetime.utcnow())\n    assert set(clean_b) == {\"category\", \"flag\", \"scope\", \"sector\", \"message\", \"utc\"}\n    assert clean_b[\"category\"] == rc.CATEGORY_MAP.get(2, 2)\n    assert clean_b[\"flag\"] == \"GREEN\"\n    assert clean_b[\"scope\"] == rc.SCOPE_MAP.get(0, 0)\n    assert clean_b[\"sector\"] is None\n    assert clean_b[\"message\"] is None"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": null,
+          "problem": "The test fails on the current implementation:\nF                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_clean_rc_dict_and_bytes _________________________\ntests/test_helpers_and_rc.py:73: in test_clean_rc_dict_and_bytes\n    assert clean[\"utc\"] == \"2025-01-01T00:00:00+00:00\"\nE   AssertionError: assert '2025-01-01T00:00:00' == '2025-01-01T00:00:00+00:00'\nE     \nE     - 2025-01-01T00:00:00+00:00\nE     ?                    ------\nE     + 2025-01-01T00:00:00\n=============================== warnings summary ===============================\ntests/test_helpers_and_rc.py::test_clean_rc_dict_and_bytes\n  /Applications/S2/Semester 2/SE Advanced/TUBES/oracleguard-project/workspace/Nicxe__f1_sensor/tests/test_helpers_and_rc.py:66: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n    clean = rc.clean_rc(msg, datetime.datetime.utcnow())\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_helpers_and_rc.py::test_clean_rc_dict_and_bytes - Assertion...\n1 failed, 1 warning in 0.04s",
+          "code": "def test_clean_rc_dict_and_bytes():\n    msg = {\"m\": 2, \"f\": 4, \"s\": 0, \"utc\": \"2025-01-01T00:00:00Z\"}\n    clean = rc.clean_rc(msg, datetime.datetime.utcnow())\n    assert set(clean) == {\"category\", \"flag\", \"scope\", \"sector\", \"message\", \"utc\"}\n    assert clean[\"category\"] == rc.CATEGORY_MAP.get(2, 2)\n    assert clean[\"flag\"] == \"RED\"\n    assert clean[\"scope\"] == rc.SCOPE_MAP.get(0, 0)\n    assert clean[\"sector\"] is None\n    assert clean[\"message\"] is None\n    assert clean[\"utc\"] == \"2025-01-01T00:00:00+00:00\"\n\n    payload = gzip.compress(b'{\"m\":2,\"f\":1,\"s\":0,\"utc\":0}')\n    clean_b = rc.clean_rc(payload, datetime.datetime.utcnow())\n    assert set(clean_b) == {\"category\", \"flag\", \"scope\", \"sector\", \"message\", \"utc\"}\n    assert clean_b[\"category\"] == rc.CATEGORY_MAP.get(2, 2)\n    assert clean_b[\"flag\"] == \"GREEN\"\n    assert clean_b[\"scope\"] == rc.SCOPE_MAP.get(0, 0)\n    assert clean_b[\"sector\"] is None\n    assert clean_b[\"message\"] is None\n    assert clean_b[\"utc\"].endswith(\"Z\")\n    assert not clean_b[\"utc\"].endswith(\"XXZXX\")\n    assert abs(\n        datetime.datetime.utcnow() - datetime.datetime.fromisoformat(clean_b[\"utc\"][:-1])\n    ) < datetime.timedelta(minutes=1)"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.273,
+          "problem": "Mutation score is 0.273, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 53: `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"Z\"`  ->  `return (t0 - dt.timedelta(milliseconds=raw)).isoformat() + \"Z\"`\n- line 53: `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"Z\"`  ->  `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"XXZXX\"`\n- line 53: `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"Z\"`  ->  `return (t0 + dt.timedelta(milliseconds=raw)).isoformat() + \"z\"`\n- line 54: `return dparse.parse(raw).isoformat()`  ->  `return dparse.parse(None).isoformat()`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", data.get(None))`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", data.get(\"XXCategoryXX\"))`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", data.get(\"category\"))`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", data.get(\"CATEGORY\"))`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", None)`\n- line 64: `category_val = data.get(\"m\", data.get(\"Category\"))`  ->  `category_val = data.get(\"m\", )`",
+          "code": "def test_clean_rc_dict_and_bytes():\n    msg = {\"m\": 2, \"f\": 4, \"s\": 0, \"utc\": \"2025-01-01T00:00:00Z\"}\n    clean = rc.clean_rc(msg, datetime.datetime.utcnow())\n    assert set(clean) == {\"category\", \"flag\", \"scope\", \"sector\", \"message\", \"utc\"}\n    assert clean[\"category\"] == rc.CATEGORY_MAP.get(2, 2)\n    assert clean[\"flag\"] == \"RED\"\n    assert clean[\"scope\"] == rc.SCOPE_MAP.get(0, 0)\n    assert clean[\"sector\"] is None\n    assert clean[\"message\"] is None\n    assert clean[\"utc\"] == \"2025-01-01T00:00:00\"\n\n    payload = gzip.compress(b'{\"m\":2,\"f\":1,\"s\":0,\"utc\":0}')\n    clean_b = rc.clean_rc(payload, datetime.datetime.utcnow())\n    assert set(clean_b) == {\"category\", \"flag\", \"scope\", \"sector\", \"message\", \"utc\"}\n    assert clean_b[\"category\"] == rc.CATEGORY_MAP.get(2, 2)\n    assert clean_b[\"flag\"] == \"GREEN\"\n    assert clean_b[\"scope\"] == rc.SCOPE_MAP.get(0, 0)\n    assert clean_b[\"sector\"] is None\n    assert clean_b[\"message\"] is None"
+        }
+      ],
+      "score_after": 0.278,
+      "best_code": "def test_clean_rc_dict_and_bytes():\n    msg = {\"m\": 2, \"f\": 4, \"s\": 0, \"utc\": \"2025-01-01T00:00:00Z\"}\n    clean = rc.clean_rc(msg, datetime.datetime.utcnow())\n    assert set(clean) == {\"category\", \"flag\", \"scope\", \"sector\", \"message\", \"utc\"}\n    assert clean[\"category\"] == rc.CATEGORY_MAP.get(2, 2)\n    assert clean[\"flag\"] == \"RED\"\n    assert clean[\"scope\"] == rc.SCOPE_MAP.get(0, 0)\n    assert clean[\"sector\"] is None\n    assert clean[\"message\"] is None\n\n    payload = gzip.compress(b'{\"m\":2,\"f\":1,\"s\":0,\"utc\":0}')\n    clean_b = rc.clean_rc(payload, datetime.datetime.utcnow())\n    assert set(clean_b) == {\"category\", \"flag\", \"scope\", \"sector\", \"message\", \"utc\"}\n    assert clean_b[\"category\"] == rc.CATEGORY_MAP.get(2, 2)\n    assert clean_b[\"flag\"] == \"GREEN\"\n    assert clean_b[\"scope\"] == rc.SCOPE_MAP.get(0, 0)\n    assert clean_b[\"sector\"] is None\n    assert clean_b[\"message\"] is None",
+      "status": "membaik",
+      "tokens_in": 18566,
+      "tokens_out": 3844,
+      "cost_usd": 0.061652700000000005,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 13087,
+      "tokens_cache_creation": 5473,
+      "n_calls": 3
+    },
+    {
+      "test": "test_parse_racecontrol_returns_last_message",
+      "file": "tests/test_race_control.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.25,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.25,
+          "problem": "Mutation score is 0.25, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 41: `last = None`  ->  `last = \"\"`\n- line 52: `last = msgs[-1]`  ->  `last = None`\n- line 53: `elif isinstance(msgs, dict) and msgs:`  ->  `elif isinstance(msgs, dict) or msgs:`\n- line 56: `key = max(numeric_keys, key=lambda x: int(x))`  ->  `key = max(numeric_keys, key=None)`\n- line 56: `key = max(numeric_keys, key=lambda x: int(x))`  ->  `key = max(numeric_keys, )`\n- line 56: `key = max(numeric_keys, key=lambda x: int(x))`  ->  `key = max(numeric_keys, key=lambda x: None)`",
+          "code": "def test_parse_racecontrol_returns_last_message():\n    text = Path(\"tests/fixtures/racecontrol.jsonstream\").read_text()\n    msg = parse_racecontrol(text)\n    assert msg[\"Message\"] == \"CLEAR IN TRACK SECTOR 3\"\n    assert msg[\"id\"] == 3\n"
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "score": 1.0,
+          "problem": null,
+          "code": "def test_parse_racecontrol_returns_last_message():\n    text = Path(\"tests/fixtures/racecontrol.jsonstream\").read_text()\n    msg = parse_racecontrol(text)\n    assert msg[\"Message\"] == \"CLEAR IN TRACK SECTOR 3\"\n    assert msg[\"id\"] == 3\n    assert parse_racecontrol(\"\") is None\n    assert parse_racecontrol('{\"Messages\": [{\"Message\": \"A\"}, {\"Message\": \"B\"}]}') == {\n        \"Message\": \"B\"\n    }\n    assert parse_racecontrol('{\"Messages\": \"not a collection\"}') is None\n    assert parse_racecontrol(\n        '{\"Messages\": {\"2\": {\"Message\": \"two\"}, \"9\": {\"Message\": \"nine\"}, \"10\": {\"Message\": \"ten\"}}}'\n    ) == {\"Message\": \"ten\", \"id\": 10}\n"
+        }
+      ],
+      "score_after": 1.0,
+      "best_code": "def test_parse_racecontrol_returns_last_message():\n    text = Path(\"tests/fixtures/racecontrol.jsonstream\").read_text()\n    msg = parse_racecontrol(text)\n    assert msg[\"Message\"] == \"CLEAR IN TRACK SECTOR 3\"\n    assert msg[\"id\"] == 3\n    assert parse_racecontrol(\"\") is None\n    assert parse_racecontrol('{\"Messages\": [{\"Message\": \"A\"}, {\"Message\": \"B\"}]}') == {\n        \"Message\": \"B\"\n    }\n    assert parse_racecontrol('{\"Messages\": \"not a collection\"}') is None\n    assert parse_racecontrol(\n        '{\"Messages\": {\"2\": {\"Message\": \"two\"}, \"9\": {\"Message\": \"nine\"}, \"10\": {\"Message\": \"ten\"}}}'\n    ) == {\"Message\": \"ten\", \"id\": 10}\n",
+      "status": "berhasil",
+      "tokens_in": 123360,
+      "tokens_out": 1675,
+      "cost_usd": 0.45487989999999995,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 14179,
+      "tokens_cache_creation": 109175,
+      "n_calls": 2
+    },
+    {
+      "test": "test_parse_racecontrol_ignores_string_keys",
+      "file": "tests/test_race_control.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.333,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.333,
+          "problem": "Mutation score is 0.333, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 41: `last = None`  ->  `last = \"\"`\n- line 53: `elif isinstance(msgs, dict) and msgs:`  ->  `elif isinstance(msgs, dict) or msgs:`\n- line 56: `key = max(numeric_keys, key=lambda x: int(x))`  ->  `key = max(numeric_keys, key=None)`\n- line 56: `key = max(numeric_keys, key=lambda x: int(x))`  ->  `key = max(numeric_keys, )`",
+          "code": "def test_parse_racecontrol_ignores_string_keys():\n    text = Path(\"tests/fixtures/racecontrol_mixed_keys.jsonstream\").read_text()\n    msg = parse_racecontrol(text)\n    assert isinstance(msg, dict)\n    assert msg[\"Message\"] == \"SECOND\"\n    assert type(msg[\"id\"]) is int\n    assert msg[\"id\"] == 5\n"
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "score": 1.0,
+          "problem": null,
+          "code": "def test_parse_racecontrol_ignores_string_keys():\n    text = Path(\"tests/fixtures/racecontrol_mixed_keys.jsonstream\").read_text()\n    msg = parse_racecontrol(text)\n    assert msg[\"Message\"] == \"SECOND\"\n    assert msg[\"id\"] == 5\n    assert parse_racecontrol(\"\") is None\n    assert parse_racecontrol('{\"Messages\": \"not-a-collection\"}') is None\n    assert parse_racecontrol(\n        '{\"Messages\": {\"9\": {\"Message\": \"NINE\"}, \"10\": {\"Message\": \"TEN\"}}}'\n    ) == {\"Message\": \"TEN\", \"id\": 10}\n"
+        }
+      ],
+      "score_after": 1.0,
+      "best_code": "def test_parse_racecontrol_ignores_string_keys():\n    text = Path(\"tests/fixtures/racecontrol_mixed_keys.jsonstream\").read_text()\n    msg = parse_racecontrol(text)\n    assert msg[\"Message\"] == \"SECOND\"\n    assert msg[\"id\"] == 5\n    assert parse_racecontrol(\"\") is None\n    assert parse_racecontrol('{\"Messages\": \"not-a-collection\"}') is None\n    assert parse_racecontrol(\n        '{\"Messages\": {\"9\": {\"Message\": \"NINE\"}, \"10\": {\"Message\": \"TEN\"}}}'\n    ) == {\"Message\": \"TEN\", \"id\": 10}\n",
+      "status": "berhasil",
+      "tokens_in": 10303,
+      "tokens_out": 1440,
+      "cost_usd": 0.0312212,
+      "tokens_in_raw": 4,
+      "tokens_cache_read": 6252,
+      "tokens_cache_creation": 4047,
+      "n_calls": 2
+    },
+    {
+      "test": "test_combine_date_time",
+      "file": "tests/test_sensor_utils.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.261,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.261,
+          "problem": "Mutation score is 0.261, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 10: `super().__init__(coordinator)`  ->  `super().__init__(None)`\n- line 11: `self._attr_name = name`  ->  `self._attr_name = None`\n- line 12: `self._attr_unique_id = unique_id`  ->  `self._attr_unique_id = None`\n- line 13: `self._entry_id = entry_id`  ->  `self._entry_id = None`\n- line 14: `self._device_name = device_name`  ->  `self._device_name = None`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(None, sensor_name, unique_id, entry_id, device_name)`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, None, unique_id, entry_id, device_name)`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, None, entry_id, device_name)`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, unique_id, None, device_name)`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, unique_id, entry_id, None)`",
+          "code": "@pytest.mark.parametrize(\n    \"date_str,time_str,expected\",\n    [\n        (\"2025-06-01\", \"18:00:00Z\", \"2025-06-01T18:00:00+00:00\"),\n        (\"2025-06-01\", None, \"2025-06-01T00:00:00+00:00\"),\n    ],\n)\ndef test_combine_date_time(date_str, time_str, expected):\n    s = sensor.F1NextRaceSensor(DummyCoord(), \"name\", \"uid\", \"eid\", \"dev\")\n    assert s.combine_date_time(date_str, time_str) == expected\n    assert s.combine_date_time(None, time_str) is None\n    assert s.combine_date_time(\"\", time_str) is None\n    assert s.combine_date_time(\"not-a-date\", time_str) is None"
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "score": 0.696,
+          "problem": null,
+          "code": "@pytest.mark.parametrize(\n    \"date_str,time_str,expected\",\n    [\n        (\"2025-06-01\", \"18:00:00Z\", \"2025-06-01T18:00:00+00:00\"),\n        (\"2025-06-01\", None, \"2025-06-01T00:00:00+00:00\"),\n    ],\n)\ndef test_combine_date_time(date_str, time_str, expected):\n    s = sensor.F1NextRaceSensor(DummyCoord(), \"name\", \"uid\", \"eid\", \"dev\")\n    assert isinstance(s.coordinator, DummyCoord)\n    assert s._attr_name == \"name\"\n    assert s._attr_unique_id == \"uid\"\n    assert s._entry_id == \"eid\"\n    assert s._device_name == \"dev\"\n    assert s.combine_date_time(date_str, time_str) == expected\n    assert s.combine_date_time(None, time_str) is None\n    assert s.combine_date_time(\"\", time_str) is None\n    assert s.combine_date_time(\"not-a-date\", time_str) is None"
+        }
+      ],
+      "score_after": 0.696,
+      "best_code": "@pytest.mark.parametrize(\n    \"date_str,time_str,expected\",\n    [\n        (\"2025-06-01\", \"18:00:00Z\", \"2025-06-01T18:00:00+00:00\"),\n        (\"2025-06-01\", None, \"2025-06-01T00:00:00+00:00\"),\n    ],\n)\ndef test_combine_date_time(date_str, time_str, expected):\n    s = sensor.F1NextRaceSensor(DummyCoord(), \"name\", \"uid\", \"eid\", \"dev\")\n    assert isinstance(s.coordinator, DummyCoord)\n    assert s._attr_name == \"name\"\n    assert s._attr_unique_id == \"uid\"\n    assert s._entry_id == \"eid\"\n    assert s._device_name == \"dev\"\n    assert s.combine_date_time(date_str, time_str) == expected\n    assert s.combine_date_time(None, time_str) is None\n    assert s.combine_date_time(\"\", time_str) is None\n    assert s.combine_date_time(\"not-a-date\", time_str) is None",
+      "status": "berhasil",
+      "tokens_in": 14072,
+      "tokens_out": 1393,
+      "cost_usd": 0.0435262,
+      "tokens_in_raw": 4,
+      "tokens_cache_read": 6842,
+      "tokens_cache_creation": 7226,
+      "n_calls": 2
+    },
+    {
+      "test": "test_to_local_and_timezone",
+      "file": "tests/test_sensor_utils.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.048,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.394,
+          "problem": "Mutation score is 0.394, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 10: `super().__init__(coordinator)`  ->  `super().__init__(None)`\n- line 11: `self._attr_name = name`  ->  `self._attr_name = None`\n- line 12: `self._attr_unique_id = unique_id`  ->  `self._attr_unique_id = None`\n- line 13: `self._entry_id = entry_id`  ->  `self._entry_id = None`\n- line 14: `self._device_name = device_name`  ->  `self._device_name = None`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(None, sensor_name, unique_id, entry_id, device_name)`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, None, unique_id, entry_id, device_name)`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, None, entry_id, device_name)`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, unique_id, None, device_name)`\n- line 103: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, unique_id, entry_id, None)`",
+          "code": "def test_to_local_and_timezone():\n    s = sensor.F1NextRaceSensor(DummyCoord(), \"name\", \"uid\", \"eid\", \"dev\")\n    s._tf = sensor.TimezoneFinder()\n    tz = s._timezone_from_location(59.3, 18.1)\n    iso = s._to_local(\"2025-06-01T10:00:00+00:00\", tz)\n    assert tz == \"Europe/Stockholm\"\n    assert iso == \"2025-06-01T12:00:00+02:00\"\n"
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "score": 0.848,
+          "problem": null,
+          "code": "def test_to_local_and_timezone():\n    s = sensor.F1NextRaceSensor(DummyCoord(), \"name\", \"uid\", \"eid\", \"dev\")\n    assert isinstance(s.coordinator, DummyCoord)\n    assert s._attr_name == \"name\"\n    assert s._attr_unique_id == \"uid\"\n    assert s._entry_id == \"eid\"\n    assert s._device_name == \"dev\"\n    assert s._attr_icon == \"mdi:flag-checkered\"\n    assert s._attr_device_class == sensor.SensorDeviceClass.TIMESTAMP\n    assert s._tf is None\n    s._tf = sensor.TimezoneFinder()\n    tz = s._timezone_from_location(59.3, 18.1)\n    iso = s._to_local(\"2025-06-01T10:00:00+00:00\", tz)\n    assert tz == \"Europe/Stockholm\"\n    assert iso == \"2025-06-01T12:00:00+02:00\"\n"
+        }
+      ],
+      "score_after": 0.848,
+      "best_code": "def test_to_local_and_timezone():\n    s = sensor.F1NextRaceSensor(DummyCoord(), \"name\", \"uid\", \"eid\", \"dev\")\n    assert isinstance(s.coordinator, DummyCoord)\n    assert s._attr_name == \"name\"\n    assert s._attr_unique_id == \"uid\"\n    assert s._entry_id == \"eid\"\n    assert s._device_name == \"dev\"\n    assert s._attr_icon == \"mdi:flag-checkered\"\n    assert s._attr_device_class == sensor.SensorDeviceClass.TIMESTAMP\n    assert s._tf is None\n    s._tf = sensor.TimezoneFinder()\n    tz = s._timezone_from_location(59.3, 18.1)\n    iso = s._to_local(\"2025-06-01T10:00:00+00:00\", tz)\n    assert tz == \"Europe/Stockholm\"\n    assert iso == \"2025-06-01T12:00:00+02:00\"\n",
+      "status": "berhasil",
+      "tokens_in": 14074,
+      "tokens_out": 1220,
+      "cost_usd": 0.0418042,
+      "tokens_in_raw": 4,
+      "tokens_cache_read": 6842,
+      "tokens_cache_creation": 7228,
+      "n_calls": 2
+    },
+    {
+      "test": "test_weather_extract_and_abbr",
+      "file": "tests/test_sensor_utils.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.101,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "score": 0.728,
+          "problem": null,
+          "code": "def test_weather_extract_and_abbr():\n    w = sensor.F1WeatherSensor(DummyCoord(), \"w\", \"uid\", \"eid\", \"dev\")\n    data = {\n        \"air_temperature\": 10,\n        \"relative_humidity\": 50,\n        \"cloud_area_fraction\": 20,\n        \"wind_from_direction\": 90,\n    }\n    result = w._extract(data)\n    assert result == {\n        \"temperature\": 10,\n        \"temperature_unit\": \"celsius\",\n        \"humidity\": 50,\n        \"humidity_unit\": \"%\",\n        \"cloud_cover\": 20,\n        \"cloud_cover_unit\": \"%\",\n        \"precipitation\": 0,\n        \"precipitation_unit\": \"mm\",\n        \"wind_speed\": None,\n        \"wind_speed_unit\": \"m/s\",\n        \"wind_direction\": \"E\",\n        \"wind_from_direction_degrees\": 90,\n        \"wind_from_direction_unit\": \"degrees\",\n    }\n    assert w._abbr(90) == \"E\"\n"
+        }
+      ],
+      "score_after": 0.728,
+      "best_code": "def test_weather_extract_and_abbr():\n    w = sensor.F1WeatherSensor(DummyCoord(), \"w\", \"uid\", \"eid\", \"dev\")\n    data = {\n        \"air_temperature\": 10,\n        \"relative_humidity\": 50,\n        \"cloud_area_fraction\": 20,\n        \"wind_from_direction\": 90,\n    }\n    result = w._extract(data)\n    assert result == {\n        \"temperature\": 10,\n        \"temperature_unit\": \"celsius\",\n        \"humidity\": 50,\n        \"humidity_unit\": \"%\",\n        \"cloud_cover\": 20,\n        \"cloud_cover_unit\": \"%\",\n        \"precipitation\": 0,\n        \"precipitation_unit\": \"mm\",\n        \"wind_speed\": None,\n        \"wind_speed_unit\": \"m/s\",\n        \"wind_direction\": \"E\",\n        \"wind_from_direction_degrees\": 90,\n        \"wind_from_direction_unit\": \"degrees\",\n    }\n    assert w._abbr(90) == \"E\"\n",
+      "status": "berhasil",
+      "tokens_in": 7248,
+      "tokens_out": 475,
+      "cost_usd": 0.0203961,
+      "tokens_in_raw": 2,
+      "tokens_cache_read": 3421,
+      "tokens_cache_creation": 3825,
+      "n_calls": 1
+    },
+    {
+      "test": "test_last_race_sensor_attrs",
+      "file": "tests/test_sensor_utils.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.0,
+          "problem": "Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 11: `self._attr_name = name`  ->  `self._attr_name = None`\n- line 12: `self._attr_unique_id = unique_id`  ->  `self._attr_unique_id = None`\n- line 13: `self._entry_id = entry_id`  ->  `self._entry_id = None`\n- line 14: `self._device_name = device_name`  ->  `self._device_name = None`\n- line 504: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, None, unique_id, entry_id, device_name)`\n- line 504: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, None, entry_id, device_name)`\n- line 504: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, unique_id, None, device_name)`\n- line 504: `super().__init__(coordinator, sensor_name, unique_id, entry_id, device_name)`  ->  `super().__init__(coordinator, sensor_name, unique_id, entry_id, None)`\n- line 505: `self._attr_icon = \"mdi:trophy\"`  ->  `self._attr_icon = None`\n- line 505: `self._attr_icon = \"mdi:trophy\"`  ->  `self._attr_icon = \"XXmdi:trophyXX\"`",
+          "code": "def test_last_race_sensor_attrs():\n    coord = DummyCoord(\n        {\n            \"MRData\": {\n                \"RaceTable\": {\n                    \"Races\": [\n                        {\n                            \"round\": \"1\",\n                            \"raceName\": \"Test\",\n                            \"Results\": [\n                                {\"positionText\": \"1\", \"Driver\": {\"familyName\": \"Verstappen\"}},\n                                {\"positionText\": \"2\", \"Driver\": {\"familyName\": \"Norris\"}},\n                            ],\n                        }\n                    ]\n                }\n            }\n        }\n    )\n    sensor_obj = sensor.F1LastRaceSensor(coord, \"n\", \"uid\", \"eid\", \"dev\")\n    assert sensor_obj.state == \"Verstappen\"\n    attrs = sensor_obj.extra_state_attributes\n    assert attrs == {\n        \"round\": \"1\",\n        \"race_name\": \"Test\",\n        \"results\": [\n            {\n                \"number\": None,\n                \"position\": None,\n                \"points\": None,\n                \"status\": None,\n                \"driver\": {\n                    \"permanentNumber\": None,\n                    \"code\": None,\n                    \"givenName\": None,\n                    \"familyName\": \"Verstappen\",\n                },\n                \"constructor\": {\"constructorId\": None, \"name\": None},\n            },\n            {\n                \"number\": None,\n                \"position\": None,\n                \"points\": None,\n                \"status\": None,\n                \"driver\": {\n                    \"permanentNumber\": None,\n                    \"code\": None,\n                    \"givenName\": None,\n                    \"familyName\": \"Norris\",\n                },\n                \"constructor\": {\"constructorId\": None, \"name\": None},\n            },\n        ],\n    }\n"
+        },
+        {
+          "round": 2,
+          "ok": true,
+          "score": 1.0,
+          "problem": null,
+          "code": "def test_last_race_sensor_attrs():\n    coord = DummyCoord(\n        {\n            \"MRData\": {\n                \"RaceTable\": {\n                    \"Races\": [\n                        {\n                            \"round\": \"1\",\n                            \"raceName\": \"Test\",\n                            \"Results\": [\n                                {\"positionText\": \"1\", \"Driver\": {\"familyName\": \"Verstappen\"}},\n                                {\"positionText\": \"2\", \"Driver\": {\"familyName\": \"Norris\"}},\n                            ],\n                        }\n                    ]\n                }\n            }\n        }\n    )\n    sensor_obj = sensor.F1LastRaceSensor(coord, \"n\", \"uid\", \"eid\", \"dev\")\n    assert sensor_obj._attr_name == \"n\"\n    assert sensor_obj._attr_unique_id == \"uid\"\n    assert sensor_obj._entry_id == \"eid\"\n    assert sensor_obj._device_name == \"dev\"\n    assert sensor_obj._attr_icon == \"mdi:trophy\"\n    assert sensor_obj.state == \"Verstappen\"\n    attrs = sensor_obj.extra_state_attributes\n    assert attrs == {\n        \"round\": \"1\",\n        \"race_name\": \"Test\",\n        \"results\": [\n            {\n                \"number\": None,\n                \"position\": None,\n                \"points\": None,\n                \"status\": None,\n                \"driver\": {\n                    \"permanentNumber\": None,\n                    \"code\": None,\n                    \"givenName\": None,\n                    \"familyName\": \"Verstappen\",\n                },\n                \"constructor\": {\"constructorId\": None, \"name\": None},\n            },\n            {\n                \"number\": None,\n                \"position\": None,\n                \"points\": None,\n                \"status\": None,\n                \"driver\": {\n                    \"permanentNumber\": None,\n                    \"code\": None,\n                    \"givenName\": None,\n                    \"familyName\": \"Norris\",\n                },\n                \"constructor\": {\"constructorId\": None, \"name\": None},\n            },\n        ],\n    }\n"
+        }
+      ],
+      "score_after": 1.0,
+      "best_code": "def test_last_race_sensor_attrs():\n    coord = DummyCoord(\n        {\n            \"MRData\": {\n                \"RaceTable\": {\n                    \"Races\": [\n                        {\n                            \"round\": \"1\",\n                            \"raceName\": \"Test\",\n                            \"Results\": [\n                                {\"positionText\": \"1\", \"Driver\": {\"familyName\": \"Verstappen\"}},\n                                {\"positionText\": \"2\", \"Driver\": {\"familyName\": \"Norris\"}},\n                            ],\n                        }\n                    ]\n                }\n            }\n        }\n    )\n    sensor_obj = sensor.F1LastRaceSensor(coord, \"n\", \"uid\", \"eid\", \"dev\")\n    assert sensor_obj._attr_name == \"n\"\n    assert sensor_obj._attr_unique_id == \"uid\"\n    assert sensor_obj._entry_id == \"eid\"\n    assert sensor_obj._device_name == \"dev\"\n    assert sensor_obj._attr_icon == \"mdi:trophy\"\n    assert sensor_obj.state == \"Verstappen\"\n    attrs = sensor_obj.extra_state_attributes\n    assert attrs == {\n        \"round\": \"1\",\n        \"race_name\": \"Test\",\n        \"results\": [\n            {\n                \"number\": None,\n                \"position\": None,\n                \"points\": None,\n                \"status\": None,\n                \"driver\": {\n                    \"permanentNumber\": None,\n                    \"code\": None,\n                    \"givenName\": None,\n                    \"familyName\": \"Verstappen\",\n                },\n                \"constructor\": {\"constructorId\": None, \"name\": None},\n            },\n            {\n                \"number\": None,\n                \"position\": None,\n                \"points\": None,\n                \"status\": None,\n                \"driver\": {\n                    \"permanentNumber\": None,\n                    \"code\": None,\n                    \"givenName\": None,\n                    \"familyName\": \"Norris\",\n                },\n                \"constructor\": {\"constructorId\": None, \"name\": None},\n            },\n        ],\n    }\n",
+      "status": "berhasil",
+      "tokens_in": 11784,
+      "tokens_out": 1595,
+      "cost_usd": 0.0363942,
+      "tokens_in_raw": 4,
+      "tokens_cache_read": 6842,
+      "tokens_cache_creation": 4938,
+      "n_calls": 2
+    }
+  ]
+}

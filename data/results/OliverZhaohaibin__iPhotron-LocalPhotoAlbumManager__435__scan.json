@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "n_tests": 5,
+    "n_weak": 0,
+    "weak_ratio": 0.0,
+    "mean_assertions": 2.6
+  },
+  "tests": [
+    {
+      "file": "tests/test_utils_image_loader.py",
+      "name": "test_generate_micro_thumbnail_success",
+      "start": 57,
+      "end": 74,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 5,
+      "oracles": [
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 66,
+          "code": "assert blob is not None"
+        },
+        {
+          "kind": "TYPE_ONLY",
+          "line": 67,
+          "code": "assert isinstance(blob, bytes)"
+        },
+        {
+          "kind": "TYPE_ONLY",
+          "line": 68,
+          "code": "assert len(blob) > 0"
+        },
+        {
+          "kind": "STRONG",
+          "line": 72,
+          "code": "assert thumb.format == \"JPEG\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 74,
+          "code": "assert thumb.size == (16, 8)"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_utils_image_loader.py",
+      "name": "test_generate_micro_thumbnail_preserves_aspect_ratio",
+      "start": 76,
+      "end": 88,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 85,
+          "code": "assert blob is not None"
+        },
+        {
+          "kind": "STRONG",
+          "line": 88,
+          "code": "assert thumb.size == (8, 16)"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_utils_image_loader.py",
+      "name": "test_generate_micro_thumbnail_converts_to_rgb",
+      "start": 90,
+      "end": 101,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 3,
+      "oracles": [
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 98,
+          "code": "assert blob is not None"
+        },
+        {
+          "kind": "STRONG",
+          "line": 100,
+          "code": "assert thumb.mode == \"RGB\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 101,
+          "code": "assert thumb.format == \"JPEG\""
+        }
+      ]
+    },
+    {
+      "file": "tests/test_utils_image_loader.py",
+      "name": "test_generate_micro_thumbnail_handles_missing_dependencies",
+      "start": 103,
+      "end": 110,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 110,
+          "code": "assert blob is None"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_utils_image_loader.py",
+      "name": "test_generate_micro_thumbnail_handles_io_errors",
+      "start": 112,
+      "end": 121,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 116,
+          "code": "assert blob is None"
+        },
+        {
+          "kind": "STRONG",
+          "line": 121,
+          "code": "assert blob is None"
+        }
+      ]
+    }
+  ]
+}

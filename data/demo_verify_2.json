@@ -1,0 +1,82 @@
+{
+  "repo": "workspace/demo",
+  "base": "main",
+  "head": "pr-agent-2",
+  "tests": [
+    {
+      "test": "test_total_tanpa_assert",
+      "file": "tests/test_keranjang.py",
+      "excluded": null,
+      "n_mutants": 16,
+      "killed_full": 4,
+      "killed_prefix": 4,
+      "killed_by_oracle": 0,
+      "raw_score": 0.25,
+      "prefix_score": 0.25,
+      "mutation_score": 0.0,
+      "label": "NO_ORACLE",
+      "weak_detector": true,
+      "n_assertions": 0
+    },
+    {
+      "test": "test_total_cek_tipe",
+      "file": "tests/test_keranjang.py",
+      "excluded": null,
+      "n_mutants": 16,
+      "killed_full": 7,
+      "killed_prefix": 4,
+      "killed_by_oracle": 3,
+      "raw_score": 0.438,
+      "prefix_score": 0.25,
+      "mutation_score": 0.25,
+      "label": "TYPE_ONLY",
+      "weak_detector": true,
+      "n_assertions": 1
+    },
+    {
+      "test": "test_total_kuat",
+      "file": "tests/test_keranjang.py",
+      "excluded": null,
+      "n_mutants": 16,
+      "killed_full": 11,
+      "killed_prefix": 4,
+      "killed_by_oracle": 7,
+      "raw_score": 0.688,
+      "prefix_score": 0.25,
+      "mutation_score": 0.583,
+      "label": "STRONG",
+      "weak_detector": false,
+      "n_assertions": 1
+    },
+    {
+      "test": "test_diskon_invalid_umum",
+      "file": "tests/test_keranjang.py",
+      "excluded": null,
+      "n_mutants": 8,
+      "killed_full": 2,
+      "killed_prefix": 0,
+      "killed_by_oracle": 2,
+      "raw_score": 0.25,
+      "prefix_score": 0.0,
+      "mutation_score": 0.25,
+      "label": "BROAD_EXCEPTION",
+      "weak_detector": true,
+      "n_assertions": 1
+    },
+    {
+      "test": "test_diskon_invalid_spesifik",
+      "file": "tests/test_keranjang.py",
+      "excluded": null,
+      "n_mutants": 8,
+      "killed_full": 1,
+      "killed_prefix": 0,
+      "killed_by_oracle": 1,
+      "raw_score": 0.125,
+      "prefix_score": 0.0,
+      "mutation_score": 0.125,
+      "label": "STRONG",
+      "weak_detector": false,
+      "n_assertions": 1
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+[verify] tests/test_binary_sensors.py (2 test)
+[verify] tests/test_config_flow.py (2 test)
+[verify] tests/test_flag_safety.py (5 test)
+[verify] tests/test_flag_state.py (3 test)
+[verify] tests/test_helpers_and_rc.py (3 test)
+[verify] tests/test_live_session_bom.py (1 test)
+[verify] tests/test_race_control.py (2 test)
+[verify] tests/test_sensor_utils.py (4 test)
+[verify] tests/test_signalr.py (1 test)
+
+test                         detektor         mutan mentah prefix mutation_score
+test_race_week_sensor_is_on  STRONG              67  0.299  0.299            0.0
+test_safety_car_binary_sensor EXISTENCE_ONLY      41  0.659   0.22          0.562
+test_step_user_strips_race_control STRONG              28   0.75  0.321          0.632
+test_get_reconfigure_entry   STRONG               5    0.6    0.2            0.5
+test_yellow_vsc_green_sequence STRONG              68  0.603    0.0          0.603
+test_yellow_sectors          STRONG              60  0.567  0.017          0.559
+test_red_flag_during_vsc     STRONG              38  0.368    0.0          0.368
+test_safety_car_sequence     STRONG              13    1.0    0.0            1.0
+test_flag_state_apply_sequence STRONG              53  0.849  0.094          0.833
+test_track_red_overrides_all STRONG              64  0.625  0.125          0.571
+test_sector_clear_does_not_cancel_track_red STRONG              56  0.518  0.143          0.438
+test_track_clear_requires_no_yellows_for_green STRONG              69   0.71  0.159          0.655
+test_parse_offset_and_to_utc STRONG              21  0.714  0.524            0.4
+test_find_next_session       STRONG              64    0.5    0.5            0.0
+test_clean_rc_dict_and_bytes STRONG              86  0.209  0.116          0.105
+test_index_with_bom          STRONG           DIKELUARKAN: baseline: test asli tidak lulus
+test_parse_racecontrol_returns_last_message STRONG              42  0.857   0.81           0.25
+test_parse_racecontrol_ignores_string_keys STRONG              39  0.897  0.846          0.333
+test_combine_date_time       STRONG              34  0.529  0.353          0.273
+test_to_local_and_timezone   STRONG              35  0.457  0.429           0.05
+test_weather_extract_and_abbr STRONG              92  0.239  0.152          0.103
+test_last_race_sensor_attrs  STRONG              18  0.389  0.389            0.0
+test_async_update_flag_sensor STRONG           DIKELUARKAN: baseline: test asli tidak lulus
+[verify] tests/context/test_tiprovider_kql.py (1 test)
+
+test                         detektor         mutan mentah prefix mutation_score
+test_sentinel_ti_provider    STRONG             150  0.447  0.393          0.088
+[verify] tests/test_utils_image_loader.py (5 test)
+
+test                         detektor         mutan mentah prefix mutation_score
+test_generate_micro_thumbnail_success STRONG              45  0.489  0.467          0.042
+test_generate_micro_thumbnail_preserves_aspect_ratio STRONG              45  0.489  0.467          0.042
+test_generate_micro_thumbnail_converts_to_rgb STRONG              49  0.531  0.531            0.0
+test_generate_micro_thumbnail_handles_missing_dependencies STRONG               3    0.0    0.0            0.0
+test_generate_micro_thumbnail_handles_io_errors STRONG              14    0.0    0.0            0.0
+                             ! tidak ada mutant yang terbunuh oleh test lengkap: periksa apakah mutant aktif
+[verify] tests/unit/test_dx_wizard.py (6 test)
+[verify] tests/unit/test_embedding_provider.py (9 test)
+
+test                         detektor         mutan mentah prefix mutation_score
+test_check_embedding_openrouter_not_installed STRONG           DIKELUARKAN: di folder mutants: timeout
+test_check_embedding_openai_not_installed_uses_embeddings_extra STRONG           DIKELUARKAN: di folder mutants: timeout
+test_provider_list_has_all_providers STRONG           DIKELUARKAN: di folder mutants: timeout
+test_cloud_provider_install_hints_use_embeddings_extra STRONG           DIKELUARKAN: di folder mutants: timeout
+test_pyproject_embedding_extras_include_cloud_sdk STRONG           DIKELUARKAN: di folder mutants: timeout
+test_provider_metadata       STRONG           DIKELUARKAN: di folder mutants: timeout
+test_openrouter_provider_valid STRONG               8    0.5    0.5            0.0
+test_valid_providers         STRONG               2    0.5    0.0            0.5
+test_requires_api_key        STRONG              34  0.118    0.0          0.118
+test_accepts_openrouter_env_key STRONG              29  0.276  0.276            0.0
+test_defaults                STRONG              29  0.414  0.172          0.292
+test_dimension_known_model   STRONG              29  0.172  0.172            0.0
+test_embed_with_mock_client  STRONG              38  0.447  0.263           0.25
+test_openrouter_in_valid_providers STRONG               8    0.5    0.5            0.0
+test_factory_creates_openrouter_provider STRONG              50   0.42    0.3          0.171
+[1/4] Nicxe__f1_sensor__80 verify
+[2/4] microsoft__msticpy__870 verify
+[3/4] OliverZhaohaibin__iPhotron-LocalPhotoAlbumManager__435 verify
+[4/4] nhadaututtheky__neural-memory__108 verify

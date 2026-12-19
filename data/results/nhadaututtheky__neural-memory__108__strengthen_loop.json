@@ -1,0 +1,409 @@
+{
+  "repo": "workspace/nhadaututtheky__neural-memory",
+  "base": "og-base-108",
+  "head": "og-pr-108",
+  "mode": "loop",
+  "model": "sonnet",
+  "tests": [
+    {
+      "test": "test_check_embedding_openrouter_not_installed",
+      "file": "tests/unit/test_dx_wizard.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.067,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.198,
+          "problem": "Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 72: `] = 20,`  ->  `] = 21,`\n- line 107: `] = 2,`  ->  `] = 3,`\n- line 164: `] = False,`  ->  `] = True,`\n- line 168: `] = False,`  ->  `] = True,`\n- line 172: `] = False,`  ->  `] = True,`\n- line 176: `] = False,`  ->  `] = True,`\n- line 180: `] = False,`  ->  `] = True,`\n- line 184: `] = False,`  ->  `] = True,`\n- line 300: `host: Annotated[str, typer.Option(\"--host\", \"-h\", help=\"Host to bind to\")] = \"127.0.0.1\",`  ->  `host: Annotated[str, typer.Option(\"--host\", \"-h\", help=\"Host to bind to\")] = \"XX127.0.0.1XX\",`\n- line 301: `port: Annotated[int, typer.Option(\"--port\", \"-p\", help=\"Port to bind to\")] = 8000,`  ->  `port: Annotated[int, typer.Option(\"--port\", \"-p\", help=\"Port to bind to\")] = 8001,`",
+          "code": "def test_check_embedding_openrouter_not_installed(self) -> None:\n    from neural_memory.cli.doctor import _check_embedding_provider\n\n    mock_config = MagicMock()\n    mock_config.embedding.enabled = True\n    mock_config.embedding.provider = \"openrouter\"\n    mock_config.embedding.model = \"openai/text-embedding-3-small\"\n\n    with (\n        patch(\"neural_memory.unified_config.get_config\", return_value=mock_config),\n        patch(\"neural_memory.cli.doctor.importlib.import_module\", side_effect=ImportError),\n    ):\n        result = _check_embedding_provider()\n        assert result == {\n            \"name\": \"Embedding provider\",\n            \"status\": \"fail\",\n            \"detail\": \"openrouter configured but not installed\",\n            \"fix\": \"Run: pip install neural-memory[embeddings-openrouter]\",\n        }\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\nfrom neural_memory.cli.doctor import _check_embedding_provider\nMagicMock()\nmock_config.embedding.enabled = True\nmock_config.embedding.provider = 'openrouter'\nmock_config.embedding.model = 'openai/text-embedding-3-small'\nwith patch('neural_memory.unified_config.get_config', return_value=mock_config), patch('neural_memory.cli.doctor.importlib.import_module', side_effect=ImportError):\n    _check_embedding_provider()",
+          "code": "def test_check_embedding_openrouter_not_installed(self) -> None:\n    from neural_memory.cli.doctor import _check_embedding_provider\n\n    mock_config = MagicMock()\n    mock_config.embedding.enabled = True\n    mock_config.embedding.provider = \"openrouter\"\n    mock_config.embedding.model = \"openai/text-embedding-3-small\"\n\n    with (\n        patch(\"neural_memory.unified_config.get_config\", return_value=mock_config) as mock_get_config,\n        patch(\"neural_memory.cli.doctor.importlib.import_module\", side_effect=ImportError) as mock_import,\n    ):\n        result = _check_embedding_provider()\n        assert result == {\n            \"name\": \"Embedding provider\",\n            \"status\": \"fail\",\n            \"detail\": \"openrouter configured but not installed\",\n            \"fix\": \"Run: pip install neural-memory[embeddings-openrouter]\",\n        }\n        mock_get_config.assert_called_once_with(reload=True)\n        mock_import.assert_called_once_with(\"openai\")\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.198,
+          "problem": "Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 72: `] = 20,`  ->  `] = 21,`\n- line 107: `] = 2,`  ->  `] = 3,`\n- line 164: `] = False,`  ->  `] = True,`\n- line 168: `] = False,`  ->  `] = True,`\n- line 172: `] = False,`  ->  `] = True,`\n- line 176: `] = False,`  ->  `] = True,`\n- line 180: `] = False,`  ->  `] = True,`\n- line 184: `] = False,`  ->  `] = True,`\n- line 300: `host: Annotated[str, typer.Option(\"--host\", \"-h\", help=\"Host to bind to\")] = \"127.0.0.1\",`  ->  `host: Annotated[str, typer.Option(\"--host\", \"-h\", help=\"Host to bind to\")] = \"XX127.0.0.1XX\",`\n- line 301: `port: Annotated[int, typer.Option(\"--port\", \"-p\", help=\"Port to bind to\")] = 8000,`  ->  `port: Annotated[int, typer.Option(\"--port\", \"-p\", help=\"Port to bind to\")] = 8001,`",
+          "code": "def test_check_embedding_openrouter_not_installed(self) -> None:\n    from neural_memory.cli.doctor import _check_embedding_provider\n\n    mock_config = MagicMock()\n    mock_config.embedding.enabled = True\n    mock_config.embedding.provider = \"openrouter\"\n    mock_config.embedding.model = \"openai/text-embedding-3-small\"\n\n    with (\n        patch(\"neural_memory.unified_config.get_config\", return_value=mock_config),\n        patch(\"neural_memory.cli.doctor.importlib.import_module\", side_effect=ImportError),\n    ):\n        result = _check_embedding_provider()\n        assert result == {\n            \"name\": \"Embedding provider\",\n            \"status\": \"fail\",\n            \"detail\": \"openrouter configured but not installed\",\n            \"fix\": \"Run: pip install neural-memory[embeddings-openrouter]\",\n        }\n"
+        }
+      ],
+      "score_after": 0.198,
+      "best_code": "def test_check_embedding_openrouter_not_installed(self) -> None:\n    from neural_memory.cli.doctor import _check_embedding_provider\n\n    mock_config = MagicMock()\n    mock_config.embedding.enabled = True\n    mock_config.embedding.provider = \"openrouter\"\n    mock_config.embedding.model = \"openai/text-embedding-3-small\"\n\n    with (\n        patch(\"neural_memory.unified_config.get_config\", return_value=mock_config),\n        patch(\"neural_memory.cli.doctor.importlib.import_module\", side_effect=ImportError),\n    ):\n        result = _check_embedding_provider()\n        assert result == {\n            \"name\": \"Embedding provider\",\n            \"status\": \"fail\",\n            \"detail\": \"openrouter configured but not installed\",\n            \"fix\": \"Run: pip install neural-memory[embeddings-openrouter]\",\n        }\n",
+      "status": "membaik",
+      "tokens_in": 17389,
+      "tokens_out": 1948,
+      "cost_usd": 0.048998299999999995,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 10263,
+      "tokens_cache_creation": 7120,
+      "n_calls": 3
+    },
+    {
+      "test": "test_check_embedding_openai_not_installed_uses_embeddings_extra",
+      "file": "tests/unit/test_dx_wizard.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.065,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.198,
+          "problem": "Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 72: `] = 20,`  ->  `] = 21,`\n- line 107: `] = 2,`  ->  `] = 3,`\n- line 164: `] = False,`  ->  `] = True,`\n- line 168: `] = False,`  ->  `] = True,`\n- line 172: `] = False,`  ->  `] = True,`\n- line 176: `] = False,`  ->  `] = True,`\n- line 180: `] = False,`  ->  `] = True,`\n- line 184: `] = False,`  ->  `] = True,`\n- line 300: `host: Annotated[str, typer.Option(\"--host\", \"-h\", help=\"Host to bind to\")] = \"127.0.0.1\",`  ->  `host: Annotated[str, typer.Option(\"--host\", \"-h\", help=\"Host to bind to\")] = \"XX127.0.0.1XX\",`\n- line 301: `port: Annotated[int, typer.Option(\"--port\", \"-p\", help=\"Port to bind to\")] = 8000,`  ->  `port: Annotated[int, typer.Option(\"--port\", \"-p\", help=\"Port to bind to\")] = 8001,`",
+          "code": "def test_check_embedding_openai_not_installed_uses_embeddings_extra(self) -> None:\n    from neural_memory.cli.doctor import _check_embedding_provider\n\n    mock_config = MagicMock()\n    mock_config.embedding.enabled = True\n    mock_config.embedding.provider = \"openai\"\n    mock_config.embedding.model = \"text-embedding-3-small\"\n\n    with (\n        patch(\"neural_memory.unified_config.get_config\", return_value=mock_config),\n        patch(\"neural_memory.cli.doctor.importlib.import_module\", side_effect=ImportError),\n    ):\n        result = _check_embedding_provider()\n        assert result == {\n            \"name\": \"Embedding provider\",\n            \"status\": \"fail\",\n            \"detail\": \"openai configured but not installed\",\n            \"fix\": \"Run: pip install neural-memory[embeddings-openai]\",\n        }\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": 0.198,
+          "problem": "Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 72: `] = 20,`  ->  `] = 21,`\n- line 107: `] = 2,`  ->  `] = 3,`\n- line 164: `] = False,`  ->  `] = True,`\n- line 168: `] = False,`  ->  `] = True,`\n- line 172: `] = False,`  ->  `] = True,`\n- line 176: `] = False,`  ->  `] = True,`\n- line 180: `] = False,`  ->  `] = True,`\n- line 184: `] = False,`  ->  `] = True,`\n- line 300: `host: Annotated[str, typer.Option(\"--host\", \"-h\", help=\"Host to bind to\")] = \"127.0.0.1\",`  ->  `host: Annotated[str, typer.Option(\"--host\", \"-h\", help=\"Host to bind to\")] = \"XX127.0.0.1XX\",`\n- line 301: `port: Annotated[int, typer.Option(\"--port\", \"-p\", help=\"Port to bind to\")] = 8000,`  ->  `port: Annotated[int, typer.Option(\"--port\", \"-p\", help=\"Port to bind to\")] = 8001,`",
+          "code": "def test_check_embedding_openai_not_installed_uses_embeddings_extra(self) -> None:\n    from neural_memory.cli.doctor import _check_embedding_provider\n\n    mock_config = MagicMock()\n    mock_config.embedding.enabled = True\n    mock_config.embedding.provider = \"openai\"\n    mock_config.embedding.model = \"text-embedding-3-small\"\n\n    with (\n        patch(\"neural_memory.unified_config.get_config\", return_value=mock_config),\n        patch(\"neural_memory.cli.doctor.importlib.import_module\", side_effect=ImportError),\n    ):\n        result = _check_embedding_provider()\n        assert result == {\n            \"name\": \"Embedding provider\",\n            \"status\": \"fail\",\n            \"detail\": \"openai configured but not installed\",\n            \"fix\": \"Run: pip install neural-memory[embeddings-openai]\",\n        }\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\nfrom neural_memory.cli.doctor import _check_embedding_provider\nMagicMock()\nmock_config.embedding.enabled = True\nmock_config.embedding.provider = 'openai'\nmock_config.embedding.model = 'text-embedding-3-small'\nwith patch('neural_memory.unified_config.get_config', return_value=mock_config), patch('neural_memory.cli.doctor.importlib.import_module', side_effect=ImportError):\n    _check_embedding_provider()",
+          "code": "def test_check_embedding_openai_not_installed_uses_embeddings_extra(self) -> None:\n    from neural_memory.cli.doctor import _check_embedding_provider\n\n    mock_config = MagicMock()\n    mock_config.embedding.enabled = True\n    mock_config.embedding.provider = \"openai\"\n    mock_config.embedding.model = \"text-embedding-3-small\"\n\n    with (\n        patch(\"neural_memory.unified_config.get_config\", return_value=mock_config) as mock_get_config,\n        patch(\"neural_memory.cli.doctor.importlib.import_module\", side_effect=ImportError) as mock_import,\n    ):\n        result = _check_embedding_provider()\n        assert result == {\n            \"name\": \"Embedding provider\",\n            \"status\": \"fail\",\n            \"detail\": \"openai configured but not installed\",\n            \"fix\": \"Run: pip install neural-memory[embeddings-openai]\",\n        }\n        mock_get_config.assert_called_once_with(reload=True)\n        mock_import.assert_called_once_with(\"openai\")\n"
+        }
+      ],
+      "score_after": 0.198,
+      "best_code": "def test_check_embedding_openai_not_installed_uses_embeddings_extra(self) -> None:\n    from neural_memory.cli.doctor import _check_embedding_provider\n\n    mock_config = MagicMock()\n    mock_config.embedding.enabled = True\n    mock_config.embedding.provider = \"openai\"\n    mock_config.embedding.model = \"text-embedding-3-small\"\n\n    with (\n        patch(\"neural_memory.unified_config.get_config\", return_value=mock_config),\n        patch(\"neural_memory.cli.doctor.importlib.import_module\", side_effect=ImportError),\n    ):\n        result = _check_embedding_provider()\n        assert result == {\n            \"name\": \"Embedding provider\",\n            \"status\": \"fail\",\n            \"detail\": \"openai configured but not installed\",\n            \"fix\": \"Run: pip install neural-memory[embeddings-openai]\",\n        }\n",
+      "status": "membaik",
+      "tokens_in": 122183,
+      "tokens_out": 2111,
+      "cost_usd": 0.48314619999999997,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 6842,
+      "tokens_cache_creation": 115335,
+      "n_calls": 3
+    },
+    {
+      "test": "test_openrouter_provider_valid",
+      "file": "tests/unit/test_embedding_provider.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.0,
+          "problem": "Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 < self.similarity_threshold <= 1.0:`\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 <= self.similarity_threshold < 1.0:`\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 <= self.similarity_threshold <= 2.0:`\n- line 44: `if self.activation_boost < 0.0:`  ->  `if self.activation_boost <= 0.0:`",
+          "code": "def test_openrouter_provider_valid(self) -> None:\n    \"\"\"Should accept 'openrouter' as a valid provider.\"\"\"\n    config = EmbeddingConfig(\n        provider=\"openrouter\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert config.provider == \"openrouter\"\n    assert config.model == \"openai/text-embedding-3-small\"\n    assert config.enabled is False\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n    assert \"openrouter\" in EmbeddingConfig.VALID_PROVIDERS\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\n\"Should accept 'openrouter' as a valid provider.\"\nEmbeddingConfig(provider='openrouter', model='openai/text-embedding-3-small')",
+          "code": "def test_openrouter_provider_valid(self) -> None:\n    \"\"\"Should accept 'openrouter' as a valid provider.\"\"\"\n    config = EmbeddingConfig(\n        provider=\"openrouter\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert config.provider == \"openrouter\"\n    assert config.model == \"openai/text-embedding-3-small\"\n    assert config.enabled is False\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n    assert \"openrouter\" in EmbeddingConfig.VALID_PROVIDERS\n    assert EmbeddingConfig(provider=\"openrouter\", similarity_threshold=0.0).similarity_threshold == 0.0\n    assert EmbeddingConfig(provider=\"openrouter\", similarity_threshold=1.0).similarity_threshold == 1.0\n    assert EmbeddingConfig(provider=\"openrouter\", activation_boost=0.0).activation_boost == 0.0\n    with pytest.raises(ValueError, match=\"similarity_threshold must be in\"):\n        EmbeddingConfig(provider=\"openrouter\", similarity_threshold=1.5)\n    with pytest.raises(ValueError, match=\"similarity_threshold must be in\"):\n        EmbeddingConfig(provider=\"openrouter\", similarity_threshold=-0.1)\n    with pytest.raises(ValueError, match=\"activation_boost must be >= 0.0\"):\n        EmbeddingConfig(provider=\"openrouter\", activation_boost=-0.1)\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.0,
+          "problem": "Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 < self.similarity_threshold <= 1.0:`\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 <= self.similarity_threshold < 1.0:`\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 <= self.similarity_threshold <= 2.0:`\n- line 44: `if self.activation_boost < 0.0:`  ->  `if self.activation_boost <= 0.0:`",
+          "code": "def test_openrouter_provider_valid(self) -> None:\n    \"\"\"Should accept 'openrouter' as a valid provider.\"\"\"\n    config = EmbeddingConfig(\n        provider=\"openrouter\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert config.provider == \"openrouter\"\n    assert config.model == \"openai/text-embedding-3-small\"\n    assert config.enabled is False\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n    assert \"openrouter\" in config.VALID_PROVIDERS\n"
+        }
+      ],
+      "score_after": 0.0,
+      "best_code": "def test_openrouter_provider_valid(self) -> None:\n    \"\"\"Should accept 'openrouter' as a valid provider.\"\"\"\n    config = EmbeddingConfig(\n        provider=\"openrouter\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert config.provider == \"openrouter\"\n    assert config.model == \"openai/text-embedding-3-small\"\n    assert config.enabled is False\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n    assert \"openrouter\" in EmbeddingConfig.VALID_PROVIDERS\n",
+      "status": "gagal",
+      "tokens_in": 15956,
+      "tokens_out": 1680,
+      "cost_usd": 0.0405863,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 10263,
+      "tokens_cache_creation": 5687,
+      "n_calls": 3
+    },
+    {
+      "test": "test_requires_api_key",
+      "file": "tests/unit/test_embedding_provider.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.118,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.118,
+          "problem": "Mutation score is 0.118, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 36: `self._model = model`  ->  `self._model = None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = None`",
+          "code": "def test_requires_api_key(self) -> None:\n    \"\"\"Should raise ValueError when no API key provided.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\n\n    # Clear environment so OPENAI_API_KEY is not set\n    env_without_key = {k: v for k, v in os.environ.items() if k != \"OPENAI_API_KEY\"}\n    with unittest.mock.patch.dict(os.environ, env_without_key, clear=True):\n        with pytest.raises(\n            ValueError,\n            match=r\"^A OpenAI API key is required\\. Pass it directly or set the OPENAI_API_KEY environment variable\\.$\",\n        ):\n            OpenAIEmbedding()\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": 0.118,
+          "problem": "Mutation score is 0.118, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 36: `self._model = model`  ->  `self._model = None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = None`",
+          "code": "def test_requires_api_key(self) -> None:\n    \"\"\"Should raise ValueError when no API key provided.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\n\n    # Clear environment so OPENAI_API_KEY is not set\n    env_without_key = {k: v for k, v in os.environ.items() if k != \"OPENAI_API_KEY\"}\n    with unittest.mock.patch.dict(os.environ, env_without_key, clear=True):\n        with pytest.raises(ValueError, match=\"API key\") as exc_info:\n            OpenAIEmbedding()\n        assert str(exc_info.value) == (\n            \"A OpenAI API key is required. Pass it directly or set \"\n            \"the OPENAI_API_KEY environment variable.\"\n        )\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.118,
+          "problem": "Mutation score is 0.118, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 36: `self._model = model`  ->  `self._model = None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = None`",
+          "code": "def test_requires_api_key(self) -> None:\n    \"\"\"Should raise ValueError when no API key provided.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\n\n    # Clear environment so OPENAI_API_KEY is not set\n    env_without_key = {k: v for k, v in os.environ.items() if k != \"OPENAI_API_KEY\"}\n    with unittest.mock.patch.dict(os.environ, env_without_key, clear=True):\n        with pytest.raises(ValueError, match=\"API key\") as exc_info:\n            OpenAIEmbedding()\n        assert str(exc_info.value) == (\n            \"A OpenAI API key is required. Pass it directly or set \"\n            \"the OPENAI_API_KEY environment variable.\"\n        )\n\n        # An explicit key is accepted, and the configuration is stored as given\n        assert vars(\n            OpenAIEmbedding(\n                model=\"custom-model\",\n                api_key=\"test-key\",\n                base_url=\"https://example.test/X/\",\n            )\n        ) == {\n            \"_model\": \"custom-model\",\n            \"_base_url\": \"https://example.test/X\",\n            \"_api_key_env\": \"OPENAI_API_KEY\",\n            \"_provider_label\": \"OpenAI\",\n            \"_api_key\": \"test-key\",\n            \"_client\": None,\n        }\n"
+        }
+      ],
+      "score_after": 0.118,
+      "best_code": "def test_requires_api_key(self) -> None:\n    \"\"\"Should raise ValueError when no API key provided.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\n\n    # Clear environment so OPENAI_API_KEY is not set\n    env_without_key = {k: v for k, v in os.environ.items() if k != \"OPENAI_API_KEY\"}\n    with unittest.mock.patch.dict(os.environ, env_without_key, clear=True):\n        with pytest.raises(\n            ValueError,\n            match=r\"^A OpenAI API key is required\\. Pass it directly or set the OPENAI_API_KEY environment variable\\.$\",\n        ):\n            OpenAIEmbedding()\n",
+      "status": "gagal",
+      "tokens_in": 18257,
+      "tokens_out": 3234,
+      "cost_usd": 0.06533030000000001,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 10263,
+      "tokens_cache_creation": 7988,
+      "n_calls": 3
+    },
+    {
+      "test": "test_accepts_openrouter_env_key",
+      "file": "tests/unit/test_embedding_provider.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.0,
+          "problem": "Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 36: `self._model = model`  ->  `self._model = None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = None`",
+          "code": "def test_accepts_openrouter_env_key(self) -> None:\n    \"\"\"Should pick up OPENROUTER_API_KEY from environment.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n\n    env = {k: v for k, v in os.environ.items() if k != \"OPENROUTER_API_KEY\"}\n    env[\"OPENROUTER_API_KEY\"] = \"env-openrouter-key\"\n    with unittest.mock.patch.dict(os.environ, env, clear=True):\n        provider = OpenRouterEmbedding()\n        assert provider._api_key == \"env-openrouter-key\"\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": null,
+          "problem": "Mutation score is None, below 0.5. These injected bugs were NOT detected by your assertions:\n",
+          "code": "def test_accepts_openrouter_env_key(self) -> None:\n    \"\"\"Should pick up OPENROUTER_API_KEY from environment.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n\n    env = {k: v for k, v in os.environ.items() if k != \"OPENROUTER_API_KEY\"}\n    env[\"OPENROUTER_API_KEY\"] = \"env-openrouter-key\"\n    with unittest.mock.patch.dict(os.environ, env, clear=True):\n        provider = OpenRouterEmbedding()\n        assert provider._api_key == \"env-openrouter-key\"\n        assert provider._model == OpenRouterEmbedding.__init__.__defaults__[0]\n        assert provider._base_url == OpenRouterEmbedding.__init__.__kwdefaults__[\"base_url\"].rstrip(\"/\")\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.269,
+          "problem": "Mutation score is 0.269, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) or True else None`\n- line 38: `self._api_key_env = api_key_env`  ->  `self._api_key_env = None`",
+          "code": "def test_accepts_openrouter_env_key(self) -> None:\n    \"\"\"Should pick up OPENROUTER_API_KEY from environment.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n\n    env = {k: v for k, v in os.environ.items() if k != \"OPENROUTER_API_KEY\"}\n    env[\"OPENROUTER_API_KEY\"] = \"env-openrouter-key\"\n    with unittest.mock.patch.dict(os.environ, env, clear=True):\n        provider = OpenRouterEmbedding()\n        assert provider._api_key == \"env-openrouter-key\"\n        assert provider._model == \"openai/text-embedding-3-small\"\n        assert provider._base_url == \"https://openrouter.ai/api/v1\"\n        assert provider.dimension == 1536\n"
+        }
+      ],
+      "score_after": 0.269,
+      "best_code": "def test_accepts_openrouter_env_key(self) -> None:\n    \"\"\"Should pick up OPENROUTER_API_KEY from environment.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n\n    env = {k: v for k, v in os.environ.items() if k != \"OPENROUTER_API_KEY\"}\n    env[\"OPENROUTER_API_KEY\"] = \"env-openrouter-key\"\n    with unittest.mock.patch.dict(os.environ, env, clear=True):\n        provider = OpenRouterEmbedding()\n        assert provider._api_key == \"env-openrouter-key\"\n        assert provider._model == \"openai/text-embedding-3-small\"\n        assert provider._base_url == \"https://openrouter.ai/api/v1\"\n        assert provider.dimension == 1536\n",
+      "status": "membaik",
+      "tokens_in": 15827,
+      "tokens_out": 2909,
+      "cost_usd": 0.0523603,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 10263,
+      "tokens_cache_creation": 5558,
+      "n_calls": 3
+    },
+    {
+      "test": "test_defaults",
+      "file": "tests/unit/test_embedding_provider.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.241,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.241,
+          "problem": "Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) or True else None`\n- line 38: `self._api_key_env = api_key_env`  ->  `self._api_key_env = None`",
+          "code": "def test_defaults(self) -> None:\n    \"\"\"Config should have sensible defaults.\"\"\"\n    config = EmbeddingConfig()\n    assert config.enabled is False\n    assert config.provider == \"sentence_transformer\"\n    assert config.model == \"all-MiniLM-L6-v2\"\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": 0.241,
+          "problem": "Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) or True else None`\n- line 38: `self._api_key_env = api_key_env`  ->  `self._api_key_env = None`",
+          "code": "def test_defaults(self) -> None:\n    \"\"\"Config should have sensible defaults.\"\"\"\n    config = EmbeddingConfig()\n    assert config.enabled is False\n    assert config.provider == \"sentence_transformer\"\n    assert config.model == \"all-MiniLM-L6-v2\"\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.241,
+          "problem": "Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) or True else None`\n- line 38: `self._api_key_env = api_key_env`  ->  `self._api_key_env = None`",
+          "code": "def test_defaults(self) -> None:\n    \"\"\"Config should have sensible defaults.\"\"\"\n    config = EmbeddingConfig()\n    assert config.enabled is False\n    assert config.provider == \"sentence_transformer\"\n    assert config.model == \"all-MiniLM-L6-v2\"\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n"
+        }
+      ],
+      "score_after": 0.241,
+      "best_code": "def test_defaults(self) -> None:\n    \"\"\"Config should have sensible defaults.\"\"\"\n    config = EmbeddingConfig()\n    assert config.enabled is False\n    assert config.provider == \"sentence_transformer\"\n    assert config.model == \"all-MiniLM-L6-v2\"\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n",
+      "status": "gagal",
+      "tokens_in": 129567,
+      "tokens_out": 1898,
+      "cost_usd": 0.47504260000000004,
+      "tokens_in_raw": 8,
+      "tokens_cache_read": 15946,
+      "tokens_cache_creation": 113613,
+      "n_calls": 3
+    },
+    {
+      "test": "test_dimension_known_model",
+      "file": "tests/unit/test_embedding_provider.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.103,
+          "problem": "Mutation score is 0.103, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) and False else None`",
+          "code": "def test_dimension_known_model(self) -> None:\n    \"\"\"Should return 1536 for OpenRouter's OpenAI small embedding model.\"\"\"\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n\n    provider = OpenRouterEmbedding(\n        api_key=\"test-key\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert provider._model == \"openai/text-embedding-3-small\"\n    assert provider.dimension == 1536\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": 0.241,
+          "problem": "Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) or True else None`\n- line 38: `self._api_key_env = api_key_env`  ->  `self._api_key_env = None`",
+          "code": "def test_dimension_known_model(self) -> None:\n    \"\"\"Should return 1536 for OpenRouter's OpenAI small embedding model.\"\"\"\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n\n    provider = OpenRouterEmbedding(\n        api_key=\"test-key\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert provider._model == \"openai/text-embedding-3-small\"\n    assert provider._base_url == \"https://openrouter.ai/api/v1\"\n    assert provider.dimension == 1536\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.414,
+          "problem": "Mutation score is 0.414, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) or True else None`\n- line 39: `self._provider_label = provider_label`  ->  `self._provider_label = None`",
+          "code": "def test_dimension_known_model(self) -> None:\n    \"\"\"Should return 1536 for OpenRouter's OpenAI small embedding model.\"\"\"\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n\n    provider = OpenRouterEmbedding(\n        api_key=\"test-key\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert provider._model == \"openai/text-embedding-3-small\"\n    assert provider._base_url == \"https://openrouter.ai/api/v1\"\n    assert provider._api_key_env == \"OPENROUTER_API_KEY\"\n    assert provider.dimension == 1536\n"
+        }
+      ],
+      "score_after": 0.414,
+      "best_code": "def test_dimension_known_model(self) -> None:\n    \"\"\"Should return 1536 for OpenRouter's OpenAI small embedding model.\"\"\"\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n\n    provider = OpenRouterEmbedding(\n        api_key=\"test-key\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert provider._model == \"openai/text-embedding-3-small\"\n    assert provider._base_url == \"https://openrouter.ai/api/v1\"\n    assert provider._api_key_env == \"OPENROUTER_API_KEY\"\n    assert provider.dimension == 1536\n",
+      "status": "membaik",
+      "tokens_in": 128949,
+      "tokens_out": 1961,
+      "cost_usd": 0.47360230000000003,
+      "tokens_in_raw": 8,
+      "tokens_cache_read": 15843,
+      "tokens_cache_creation": 113098,
+      "n_calls": 3
+    },
+    {
+      "test": "test_embed_with_mock_client",
+      "file": "tests/unit/test_embedding_provider.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.212,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.212,
+          "problem": "Mutation score is 0.212, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) and False else None`",
+          "code": "@pytest.mark.asyncio\nasync def test_embed_with_mock_client(self) -> None:\n    \"\"\"Should call the OpenAI client and return embedding.\"\"\"\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\n\n    provider = OpenAIEmbedding(api_key=\"test-key\")\n\n    # Mock the async client\n    mock_embedding = unittest.mock.MagicMock()\n    mock_embedding.embedding = [0.1, 0.2, 0.3]\n    mock_embedding.index = 0\n\n    mock_response = unittest.mock.MagicMock()\n    mock_response.data = [mock_embedding]\n\n    mock_client = unittest.mock.AsyncMock()\n    mock_client.embeddings.create = unittest.mock.AsyncMock(return_value=mock_response)\n\n    provider._client = mock_client\n\n    result = await provider.embed(\"hello\")\n    assert type(result) is list\n    assert result == [0.1, 0.2, 0.3]\n    assert result is not mock_embedding.embedding\n    mock_client.embeddings.create.assert_awaited_once_with(\n        input=[\"hello\"],\n        model=\"text-embedding-3-small\",\n    )\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": 0.212,
+          "problem": "Mutation score is 0.212, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) and False else None`",
+          "code": "@pytest.mark.asyncio\nasync def test_embed_with_mock_client(self) -> None:\n    \"\"\"Should call the OpenAI client and return embedding.\"\"\"\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\n\n    provider = OpenAIEmbedding(api_key=\"test-key\")\n\n    # Mock the async client\n    mock_embedding = unittest.mock.MagicMock()\n    mock_embedding.embedding = [0.1, 0.2, 0.3]\n    mock_embedding.index = 0\n\n    mock_response = unittest.mock.MagicMock()\n    mock_response.data = [mock_embedding]\n\n    mock_client = unittest.mock.AsyncMock()\n    mock_client.embeddings.create = unittest.mock.AsyncMock(return_value=mock_response)\n\n    provider._client = mock_client\n\n    result = await provider.embed(\"hello\")\n    assert type(result) is list\n    assert result == [0.1, 0.2, 0.3]\n    assert result is not mock_embedding.embedding\n    mock_client.embeddings.create.assert_awaited_once_with(\n        input=[\"hello\"],\n        model=\"text-embedding-3-small\",\n    )\n    assert provider._api_key_env == \"OPENAI_API_KEY\"\n    assert provider._provider_label == \"OpenAI\"\n    assert provider._base_url is None\n    # Only the trailing slash is stripped from a custom base URL\n    assert (\n        OpenAIEmbedding(api_key=\"test-key\", base_url=\"https://example.test/v1X/\")._base_url\n        == \"https://example.test/v1X\"\n    )\n    assert (\n        OpenAIEmbedding(api_key=\"test-key\", base_url=\"/proxy/v1 /\")._base_url == \"/proxy/v1 \"\n    )\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\n'Should call the OpenAI client and return embedding.'\nimport unittest.mock\nfrom neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\nOpenAIEmbedding(api_key='test-key')\nunittest.mock.MagicMock()\nmock_embedding.embedding = [0.1, 0.2, 0.3]\nmock_embedding.index = 0\nunittest.mock.MagicMock()\nmock_response.data = [mock_embedding]\nunittest.mock.AsyncMock()\nmock_client.embeddings.create = unittest.mock.AsyncMock(return_value=mock_response)\nprovider._client = mock_client\nresult = await provider.embed('hello')",
+          "code": "@pytest.mark.asyncio\nasync def test_embed_with_mock_client(self) -> None:\n    \"\"\"Should call the OpenAI client and return embedding.\"\"\"\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\n\n    provider = OpenAIEmbedding(api_key=\"test-key\")\n\n    # Mock the async client\n    mock_embedding = unittest.mock.MagicMock()\n    mock_embedding.embedding = [0.1, 0.2, 0.3]\n    mock_embedding.index = 0\n\n    mock_response = unittest.mock.MagicMock()\n    mock_response.data = [mock_embedding]\n\n    mock_client = unittest.mock.AsyncMock()\n    mock_client.embeddings.create = unittest.mock.AsyncMock(return_value=mock_response)\n\n    provider._client = mock_client\n\n    result = await provider.embed(\"hello\")\n    assert type(result) is list\n    assert result == [0.1, 0.2, 0.3]\n    assert result is not mock_embedding.embedding\n    mock_client.embeddings.create.assert_awaited_once_with(\n        input=[\"hello\"],\n        model=\"text-embedding-3-small\",\n    )\n    assert provider._api_key_env == \"OPENAI_API_KEY\"\n    assert provider._provider_label == \"OpenAI\"\n    assert provider._base_url is None\n    # Default label and env var name must appear exactly in the missing-key error\n    with unittest.mock.patch.dict(\"os.environ\", {}, clear=True), pytest.raises(\n        ValueError,\n        match=(\n            r\"^A OpenAI API key is required\\. Pass it directly or set \"\n            r\"the OPENAI_API_KEY environment variable\\.$\"\n        ),\n    ):\n        OpenAIEmbedding()\n    # Only trailing slashes are stripped from a custom base URL\n    assert (\n        OpenAIEmbedding(api_key=\"test-key\", base_url=\"https://example.test/v1X/\")._base_url\n        == \"https://example.test/v1X\"\n    )\n    assert (\n        OpenAIEmbedding(api_key=\"test-key\", base_url=\"/proxy/v1 /\")._base_url == \"/proxy/v1 \"\n    )\n"
+        }
+      ],
+      "score_after": 0.212,
+      "best_code": "@pytest.mark.asyncio\nasync def test_embed_with_mock_client(self) -> None:\n    \"\"\"Should call the OpenAI client and return embedding.\"\"\"\n    import unittest.mock\n\n    from neural_memory.engine.embedding.openai_embedding import OpenAIEmbedding\n\n    provider = OpenAIEmbedding(api_key=\"test-key\")\n\n    # Mock the async client\n    mock_embedding = unittest.mock.MagicMock()\n    mock_embedding.embedding = [0.1, 0.2, 0.3]\n    mock_embedding.index = 0\n\n    mock_response = unittest.mock.MagicMock()\n    mock_response.data = [mock_embedding]\n\n    mock_client = unittest.mock.AsyncMock()\n    mock_client.embeddings.create = unittest.mock.AsyncMock(return_value=mock_response)\n\n    provider._client = mock_client\n\n    result = await provider.embed(\"hello\")\n    assert type(result) is list\n    assert result == [0.1, 0.2, 0.3]\n    assert result is not mock_embedding.embedding\n    mock_client.embeddings.create.assert_awaited_once_with(\n        input=[\"hello\"],\n        model=\"text-embedding-3-small\",\n    )\n",
+      "status": "gagal",
+      "tokens_in": 21500,
+      "tokens_out": 4632,
+      "cost_usd": 0.09228230000000001,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 10263,
+      "tokens_cache_creation": 11231,
+      "n_calls": 3
+    },
+    {
+      "test": "test_openrouter_in_valid_providers",
+      "file": "tests/unit/test_embedding_provider.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.0,
+          "problem": "Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 < self.similarity_threshold <= 1.0:`\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 <= self.similarity_threshold < 1.0:`\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 <= self.similarity_threshold <= 2.0:`\n- line 44: `if self.activation_boost < 0.0:`  ->  `if self.activation_boost <= 0.0:`",
+          "code": "def test_openrouter_in_valid_providers(self) -> None:\n    \"\"\"'openrouter' should be a valid embedding provider.\"\"\"\n    config = EmbeddingConfig(\n        provider=\"openrouter\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert config.provider == \"openrouter\"\n    assert \"openrouter\" in EmbeddingConfig.VALID_PROVIDERS\n    assert config.model == \"openai/text-embedding-3-small\"\n    assert config.enabled is False\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\n\"'openrouter' should be a valid embedding provider.\"\nEmbeddingConfig(provider='openrouter', model='openai/text-embedding-3-small')",
+          "code": "def test_openrouter_in_valid_providers(self) -> None:\n    \"\"\"'openrouter' should be a valid embedding provider.\"\"\"\n    config = EmbeddingConfig(\n        provider=\"openrouter\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert config.provider == \"openrouter\"\n    assert \"openrouter\" in EmbeddingConfig.VALID_PROVIDERS\n    assert config.model == \"openai/text-embedding-3-small\"\n    assert config.enabled is False\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n    assert EmbeddingConfig(provider=\"openrouter\", similarity_threshold=0.0).similarity_threshold == 0.0\n    assert EmbeddingConfig(provider=\"openrouter\", similarity_threshold=1.0).similarity_threshold == 1.0\n    assert EmbeddingConfig(provider=\"openrouter\", activation_boost=0.0).activation_boost == 0.0\n    with pytest.raises(ValueError, match=r\"similarity_threshold must be in \\[0\\.0, 1\\.0\\], got 1\\.5\"):\n        EmbeddingConfig(provider=\"openrouter\", similarity_threshold=1.5)\n    with pytest.raises(ValueError, match=r\"similarity_threshold must be in \\[0\\.0, 1\\.0\\], got -0\\.1\"):\n        EmbeddingConfig(provider=\"openrouter\", similarity_threshold=-0.1)\n    with pytest.raises(ValueError, match=r\"activation_boost must be >= 0\\.0, got -0\\.1\"):\n        EmbeddingConfig(provider=\"openrouter\", activation_boost=-0.1)\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.0,
+          "problem": "Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 < self.similarity_threshold <= 1.0:`\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 <= self.similarity_threshold < 1.0:`\n- line 40: `if not 0.0 <= self.similarity_threshold <= 1.0:`  ->  `if not 0.0 <= self.similarity_threshold <= 2.0:`\n- line 44: `if self.activation_boost < 0.0:`  ->  `if self.activation_boost <= 0.0:`",
+          "code": "def test_openrouter_in_valid_providers(self) -> None:\n    \"\"\"'openrouter' should be a valid embedding provider.\"\"\"\n    config = EmbeddingConfig(\n        provider=\"openrouter\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert config.provider == \"openrouter\"\n    assert \"openrouter\" in EmbeddingConfig.VALID_PROVIDERS\n    assert config.model == \"openai/text-embedding-3-small\"\n    assert config.enabled is False\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n"
+        }
+      ],
+      "score_after": 0.0,
+      "best_code": "def test_openrouter_in_valid_providers(self) -> None:\n    \"\"\"'openrouter' should be a valid embedding provider.\"\"\"\n    config = EmbeddingConfig(\n        provider=\"openrouter\",\n        model=\"openai/text-embedding-3-small\",\n    )\n    assert config.provider == \"openrouter\"\n    assert \"openrouter\" in EmbeddingConfig.VALID_PROVIDERS\n    assert config.model == \"openai/text-embedding-3-small\"\n    assert config.enabled is False\n    assert config.similarity_threshold == 0.7\n    assert config.activation_boost == 0.15\n",
+      "status": "gagal",
+      "tokens_in": 16014,
+      "tokens_out": 1847,
+      "cost_usd": 0.0424883,
+      "tokens_in_raw": 6,
+      "tokens_cache_read": 10263,
+      "tokens_cache_creation": 5745,
+      "n_calls": 3
+    },
+    {
+      "test": "test_factory_creates_openrouter_provider",
+      "file": "tests/unit/test_embedding_provider.py",
+      "label": "STRONG",
+      "mode": "loop",
+      "score_before": 0.15,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.135,
+          "problem": "Mutation score is 0.135, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) and False else None`",
+          "code": "def test_factory_creates_openrouter_provider(self) -> None:\n    \"\"\"_create_provider should create OpenRouterEmbedding for 'openrouter' provider.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.core.brain import BrainConfig\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n    from neural_memory.engine.semantic_discovery import _create_provider, _provider_cache\n\n    config = BrainConfig(\n        embedding_provider=\"openrouter\",\n        embedding_model=\"openai/text-embedding-3-small\",\n    )\n    env = {k: v for k, v in os.environ.items() if k != \"OPENROUTER_API_KEY\"}\n    env[\"OPENROUTER_API_KEY\"] = \"test-openrouter-key\"\n\n    with unittest.mock.patch.dict(os.environ, env, clear=True):\n        provider = _create_provider(config)\n        assert type(provider) is OpenRouterEmbedding\n        assert provider._model == \"openai/text-embedding-3-small\"\n        assert _provider_cache[(\"openrouter\", \"openai/text-embedding-3-small\")] is provider\n\n    _provider_cache.clear()\n    assert _provider_cache == {}\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": 0.222,
+          "problem": "Mutation score is 0.222, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"XXOPENAI_API_KEYXX\",`\n- line 33: `api_key_env: str = \"OPENAI_API_KEY\",`  ->  `api_key_env: str = \"openai_api_key\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"XXOpenAIXX\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"openai\",`\n- line 34: `provider_label: str = \"OpenAI\",`  ->  `provider_label: str = \"OPENAI\",`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(None) if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.lstrip(\"/\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"XX/XX\") if base_url else None`\n- line 37: `self._base_url = base_url.rstrip(\"/\") if base_url else None`  ->  `self._base_url = base_url.rstrip(\"/\") if (base_url) or True else None`\n- line 38: `self._api_key_env = api_key_env`  ->  `self._api_key_env = None`",
+          "code": "def test_factory_creates_openrouter_provider(self) -> None:\n    \"\"\"_create_provider should create OpenRouterEmbedding for 'openrouter' provider.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.core.brain import BrainConfig\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n    from neural_memory.engine.semantic_discovery import _create_provider, _provider_cache\n\n    config = BrainConfig(\n        embedding_provider=\"openrouter\",\n        embedding_model=\"openai/text-embedding-3-small\",\n    )\n    env = {k: v for k, v in os.environ.items() if k != \"OPENROUTER_API_KEY\"}\n    env[\"OPENROUTER_API_KEY\"] = \"test-openrouter-key\"\n\n    with unittest.mock.patch.dict(os.environ, env, clear=True):\n        provider = _create_provider(config)\n        assert type(provider) is OpenRouterEmbedding\n        assert provider._model == \"openai/text-embedding-3-small\"\n        assert provider._base_url == \"https://openrouter.ai/api/v1\"\n        assert _provider_cache[(\"openrouter\", \"openai/text-embedding-3-small\")] is provider\n\n    _provider_cache.clear()\n    assert _provider_cache == {}\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": null,
+          "problem": "test_code harus berisi satu fungsi bernama test_factory_creates_openrouter_provider",
+          "code": "placeholder"
+        }
+      ],
+      "score_after": 0.222,
+      "best_code": "def test_factory_creates_openrouter_provider(self) -> None:\n    \"\"\"_create_provider should create OpenRouterEmbedding for 'openrouter' provider.\"\"\"\n    import os\n    import unittest.mock\n\n    from neural_memory.core.brain import BrainConfig\n    from neural_memory.engine.embedding.openrouter_embedding import OpenRouterEmbedding\n    from neural_memory.engine.semantic_discovery import _create_provider, _provider_cache\n\n    config = BrainConfig(\n        embedding_provider=\"openrouter\",\n        embedding_model=\"openai/text-embedding-3-small\",\n    )\n    env = {k: v for k, v in os.environ.items() if k != \"OPENROUTER_API_KEY\"}\n    env[\"OPENROUTER_API_KEY\"] = \"test-openrouter-key\"\n\n    with unittest.mock.patch.dict(os.environ, env, clear=True):\n        provider = _create_provider(config)\n        assert type(provider) is OpenRouterEmbedding\n        assert provider._model == \"openai/text-embedding-3-small\"\n        assert provider._base_url == \"https://openrouter.ai/api/v1\"\n        assert _provider_cache[(\"openrouter\", \"openai/text-embedding-3-small\")] is provider\n\n    _provider_cache.clear()\n    assert _provider_cache == {}\n",
+      "status": "membaik",
+      "tokens_in": 139797,
+      "tokens_out": 2354,
+      "cost_usd": 0.5101564000000001,
+      "tokens_in_raw": 8,
+      "tokens_cache_read": 18604,
+      "tokens_cache_creation": 121185,
+      "n_calls": 3
+    }
+  ]
+}

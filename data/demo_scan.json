@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "n_tests": 2,
+    "n_weak": 1,
+    "weak_ratio": 0.5,
+    "mean_assertions": 1.0
+  },
+  "tests": [
+    {
+      "file": "tests/test_diskon.py",
+      "name": "test_baru_dari_agent",
+      "start": 8,
+      "end": 10,
+      "label": "EXISTENCE_ONLY",
+      "weak": true,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 10,
+          "code": "assert hasil is not None"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_diskon.py",
+      "name": "test_baru_kuat",
+      "start": 13,
+      "end": 14,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 14,
+          "code": "assert hitung_diskon(200, 0.1) == 180"
+        }
+      ]
+    }
+  ]
+}

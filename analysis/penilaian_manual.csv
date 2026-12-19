@@ -1,0 +1,21 @@
+no,test,ikhsan,regy,catatan_ikhsan,catatan_regy
+1,test_race_week_sensor_is_on,Lemah,Lemah,"cuma ngecek tipe bool sama ada key-nya aja di attrs, tidak cek nilainya bener apa nggak","kurang spesifik sih, cuma cek tipe data sama key doang tanpa nilai pastinya"
+2,test_safety_car_binary_sensor,Lemah,Lemah,"cuma assert sensor.is_on aja buat 1 kondisi, nggak ngecek detail lain","assertion-nya terlalu simpel, cuma ngecek truthy pas DEPLOYED doang"
+3,test_get_reconfigure_entry,Kuat,Kuat,return value-nya exact == 42,nilai pasti (== 42)
+4,test_step_user_strips_race_control,Kuat,Kuat,"ngecek type, title, sama mastiin flag & safety_car beneran kehapus dari list","cukup lengkap, ngecek hasil create_entry sama sensor yang di-strip udah nggak ada"
+5,test_flag_state_apply_sequence,Kuat,Kuat,"ngecek perubahan state satu-satu di tiap urutan (red, vsc, yellow, green)","mantap, transisi state-nya dicek spesifik dari awal sampai akhir"
+6,test_safety_car_sequence,Kuat,Kuat,"langsung bandingin isi list states secara full == [True, True, False]","spesifik , ngecek seluruh urutan hasil state-nya"
+7,test_yellow_sectors,Kuat,Kuat,cek state == 'yellow' sama isi set sektornya pas == {2},udah spesifik ngecek state dan himpunan sektor yang aktif
+8,test_find_next_session,Kuat,Kuat,key meeting ('R1') sama session ('FP1') dicek nilai pastinya,"oke, langsung mastiin key meeting dan session yang ketemu sesuai"
+9,test_parse_offset_and_to_utc,Kuat,Kuat,ngecek hasil hitungan detik (5400) sama prefix waktu UTC-nya langsung,"bagus, cek nilai pasti detik dan konversi waktunya ke UTC"
+10,test_parse_racecontrol_ignores_string_keys,Kuat,Kuat,"isi Message ('SECOND') sama id (5) dicek langsung, nggak cuma ngecek ada/nggak","spesifik, ngecek field Message dan id yang lolos filter"
+11,test_parse_racecontrol_returns_last_message,Kuat,Kuat,ngecek persis isi pesan terakhir dan id-nya (3),"jelas banget, langsung cocokin pesan terakhir sama id-nya"
+12,test_combine_date_time,Lemah,Kuat,"agak bingung karena param date_str, time_str, expected nggak kelihatan nilainya di snippet ini","udah oke sih, langsung ngecek hasil fungsi sama expected value-nya"
+13,test_last_race_sensor_attrs,Kuat,Kuat,"ngecek state ('Verstappen'), round ('1'), sama panjang results (2)","lumayan detail, nilai state sama atribut utamanya dicek semua"
+14,test_generate_micro_thumbnail_converts_to_rgb,Lemah,Lemah,"memang cek mode RGB & format JPEG, tapi sisanya cuma cek not None, isi/ukuran gambar nggak dicek","cuma cek konversi mode & formatnya doang, belum cek ukuran atau hasil pikselnya"
+15,test_generate_micro_thumbnail_preserves_aspect_ratio,Kuat,Kuat,"langsung ngecek ukuran hasil resize-nya pas (8, 16) biar aspek rasionya ketahuan bener","spesifik, dimensi akhir (8, 16) langsung di-assert"
+16,test_generate_micro_thumbnail_success,Kuat,Lemah,"meskipun awalnya cek tipe bytes & not None, di akhir tetap ada cek format JPEG sama ukuran (16, 8)","kebanyakan assert awal cuma cek keberadaan/tipe/len>0, agak kurang fokus walau ada cek ukuran di bawah"
+17,test_defaults,Kuat,Kuat,semua nilai default config dicek satu-satu dengan nilai pasti,"lengkap, semua field default-nya di-assert langsung"
+18,test_openrouter_in_valid_providers,Lemah,Lemah,"kayak cuma ngulang input 'openrouter' doang, parameter model malah nggak dicek","cuma ngecek ulang nilai provider yang diinput ke konstruktor, kurang nguji logika"
+19,test_openrouter_provider_valid,Lemah,Lemah,"sama kayak no 18, cuma mastiin provider == 'openrouter' sesuai yang di-pass","mirip no 18, cuma ngulang input doang tanpa ngecek hal lain"
+20,test_requires_api_key,Kuat,Kuat,"bagus, ngecek exception spesifik ValueError pakai regex 'API key' pas env-nya kosong","kuat, pakai pytest.raises(ValueError, match='API key') buat mastiin error-nya tepat"

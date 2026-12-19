@@ -1,0 +1,33 @@
+name: "OracleGuard scan"
+description: "Menandai test dengan assertion (test oracle) lemah pada file test yang diubah pull request."
+inputs:
+  base:
+    description: "Ref dasar PR. Default: cabang tujuan PR."
+    required: false
+    default: ""
+  fail-on-weak:
+    description: "true = job gagal bila ada test lemah; false = hanya melapor."
+    required: false
+    default: "true"
+  python-version:
+    description: "Versi Python untuk menjalankan OracleGuard."
+    required: false
+    default: "3.12"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Jalankan OracleGuard scan
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        OG_BASE: ${{ inputs.base }}
+        OG_FAIL: ${{ inputs.fail-on-weak }}
+        OG_BASE_REF: ${{ github.base_ref }}
+      run: |
+        base="${OG_BASE:-origin/${OG_BASE_REF}}"
+        args=(scan --repo . --base "$base" --head HEAD --json oracleguard-scan.json)
+        if [ "$OG_FAIL" = "true" ]; then args+=(--fail-on-weak); fi
+        python -m oracleguard "${args[@]}"

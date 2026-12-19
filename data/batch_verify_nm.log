@@ -1,0 +1,20 @@
+[verify] tests/unit/test_dx_wizard.py (6 test)
+[verify] tests/unit/test_embedding_provider.py (9 test)
+
+test                         detektor         mutan mentah prefix mutation_score
+test_check_embedding_openrouter_not_installed STRONG             119  0.176  0.118          0.067
+test_check_embedding_openai_not_installed_uses_embeddings_extra STRONG              67  0.284  0.179          0.127
+test_provider_list_has_all_providers STRONG               0   None   None           None
+test_cloud_provider_install_hints_use_embeddings_extra STRONG               0   None   None           None
+test_pyproject_embedding_extras_include_cloud_sdk STRONG               0   None   None           None
+test_provider_metadata       STRONG               1    0.0    0.0            0.0
+test_openrouter_provider_valid STRONG               8    0.5    0.5            0.0
+test_valid_providers         STRONG               2    0.5    0.0            0.5
+test_requires_api_key        STRONG              34  0.118    0.0          0.118
+test_accepts_openrouter_env_key STRONG              29  0.276  0.276            0.0
+test_defaults                STRONG              29  0.414  0.172          0.292
+test_dimension_known_model   STRONG              29  0.172  0.172            0.0
+test_embed_with_mock_client  STRONG              38  0.447  0.263           0.25
+test_openrouter_in_valid_providers STRONG               8    0.5    0.5            0.0
+test_factory_creates_openrouter_provider STRONG              50   0.42    0.3          0.171
+[4/4] nhadaututtheky__neural-memory__108 verify

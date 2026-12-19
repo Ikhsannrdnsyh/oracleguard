@@ -1,0 +1,37 @@
+{
+  "repo": "workspace/demo",
+  "base": "main",
+  "head": "pr-agent",
+  "tests": [
+    {
+      "test": "test_baru_dari_agent",
+      "file": "tests/test_diskon.py",
+      "excluded": null,
+      "n_mutants": 3,
+      "killed_full": 0,
+      "killed_prefix": 0,
+      "killed_by_oracle": 0,
+      "raw_score": 0.0,
+      "prefix_score": 0.0,
+      "mutation_score": 0.0,
+      "label": "EXISTENCE_ONLY",
+      "weak_detector": true,
+      "n_assertions": 1
+    },
+    {
+      "test": "test_baru_kuat",
+      "file": "tests/test_diskon.py",
+      "excluded": null,
+      "n_mutants": 3,
+      "killed_full": 3,
+      "killed_prefix": 0,
+      "killed_by_oracle": 3,
+      "raw_score": 1.0,
+      "prefix_score": 0.0,
+      "mutation_score": 1.0,
+      "label": "STRONG",
+      "weak_detector": false,
+      "n_assertions": 1
+    }
+  ]
+}

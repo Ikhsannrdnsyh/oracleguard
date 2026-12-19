@@ -1,0 +1,18 @@
+name: OracleGuard
+on:
+  pull_request:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./
+        with:
+          fail-on-weak: "true"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oracleguard-scan
+          path: oracleguard-scan.json

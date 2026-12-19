@@ -1,0 +1,89 @@
+{
+  "repo": "workspace/demo",
+  "base": "main",
+  "head": "pr-agent-2",
+  "mode": "loop",
+  "model": "sonnet",
+  "tests": [
+    {
+      "test": "test_total_tanpa_assert",
+      "file": "tests/test_keranjang.py",
+      "label": "NO_ORACLE",
+      "mode": "loop",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.417,
+          "problem": "Mutation score is 0.417, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 2: `if diskon < 0 or diskon > 1:`  ->  `if diskon < 0 and diskon > 1:`\n- line 2: `if diskon < 0 or diskon > 1:`  ->  `if diskon <= 0 or diskon > 1:`\n- line 2: `if diskon < 0 or diskon > 1:`  ->  `if diskon < 0 or diskon >= 1:`\n- line 2: `if diskon < 0 or diskon > 1:`  ->  `if diskon < 0 or diskon > 2:`\n- line 5: `return round(subtotal * (1 - diskon), 2)`  ->  `return round(subtotal * (1 - diskon), None)`\n- line 5: `return round(subtotal * (1 - diskon), 2)`  ->  `return round(subtotal * (1 - diskon), )`\n- line 5: `return round(subtotal * (1 - diskon), 2)`  ->  `return round(subtotal * (1 - diskon), 3)`",
+          "code": "def test_total_tanpa_assert():\n    result = total([(10, 2)], 0.1)\n    assert result == 18.0\n"
+        },
+        {
+          "round": 2,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\ntotal([(10, 2)], 0.1)",
+          "code": "def test_total_tanpa_assert():\n    result = total([(10, 2)], 0.1)\n    assert result == 18.0\n    assert total([(10, 2)], 0) == 20\n    assert total([(10, 2)], 1) == 0\n    assert total([(0.123, 1)]) == 0.12\n    with pytest.raises(ValueError, match=\"diskon tidak valid\"):\n        total([(10, 2)], -0.1)\n    with pytest.raises(ValueError, match=\"diskon tidak valid\"):\n        total([(10, 2)], 1.5)\n"
+        },
+        {
+          "round": 3,
+          "ok": false,
+          "score": 0.417,
+          "problem": "Mutation score is 0.417, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 2: `if diskon < 0 or diskon > 1:`  ->  `if diskon < 0 and diskon > 1:`\n- line 2: `if diskon < 0 or diskon > 1:`  ->  `if diskon <= 0 or diskon > 1:`\n- line 2: `if diskon < 0 or diskon > 1:`  ->  `if diskon < 0 or diskon >= 1:`\n- line 2: `if diskon < 0 or diskon > 1:`  ->  `if diskon < 0 or diskon > 2:`\n- line 5: `return round(subtotal * (1 - diskon), 2)`  ->  `return round(subtotal * (1 - diskon), None)`\n- line 5: `return round(subtotal * (1 - diskon), 2)`  ->  `return round(subtotal * (1 - diskon), )`\n- line 5: `return round(subtotal * (1 - diskon), 2)`  ->  `return round(subtotal * (1 - diskon), 3)`",
+          "code": "def test_total_tanpa_assert():\n    result = total([(10, 2)], 0.1)\n    assert result == 18.0\n"
+        }
+      ],
+      "score_after": 0.417,
+      "best_code": "def test_total_tanpa_assert():\n    result = total([(10, 2)], 0.1)\n    assert result == 18.0\n",
+      "status": "membaik",
+      "tokens_in": 15419,
+      "tokens_out": 1181,
+      "cost_usd": 0.028627900000000005
+    },
+    {
+      "test": "test_total_cek_tipe",
+      "file": "tests/test_keranjang.py",
+      "label": "TYPE_ONLY",
+      "mode": "loop",
+      "score_before": 0.25,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "score": 0.583,
+          "problem": null,
+          "code": "def test_total_cek_tipe():\n    hasil = total([(10, 2), (5, 1)], 0.1)\n    assert isinstance(hasil, float)\n    assert hasil == 22.5\n"
+        }
+      ],
+      "score_after": 0.583,
+      "best_code": "def test_total_cek_tipe():\n    hasil = total([(10, 2), (5, 1)], 0.1)\n    assert isinstance(hasil, float)\n    assert hasil == 22.5\n",
+      "status": "berhasil",
+      "tokens_in": 4929,
+      "tokens_out": 227,
+      "cost_usd": 0.0027667
+    },
+    {
+      "test": "test_diskon_invalid_umum",
+      "file": "tests/test_keranjang.py",
+      "label": "BROAD_EXCEPTION",
+      "mode": "loop",
+      "score_before": 0.25,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": true,
+          "score": 0.625,
+          "problem": null,
+          "code": "def test_diskon_invalid_umum():\n    with pytest.raises(ValueError, match=\"^diskon tidak valid$\"):\n        total([], 2)\n"
+        }
+      ],
+      "score_after": 0.625,
+      "best_code": "def test_diskon_invalid_umum():\n    with pytest.raises(ValueError, match=\"^diskon tidak valid$\"):\n        total([], 2)\n",
+      "status": "berhasil",
+      "tokens_in": 4915,
+      "tokens_out": 185,
+      "cost_usd": 0.0065573
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.venv/
+workspace/
+mutants/
+.env
+__pycache__/
+# data mentah AIDev (ratusan MB), cukup diunduh ulang
+data/aidev/
+# cadangan dan berkas presentasi
+backup_verify_lama/
+*.pptx
+.DS_Store

@@ -1,0 +1,498 @@
+{
+  "summary": {
+    "n_tests": 23,
+    "n_weak": 1,
+    "weak_ratio": 0.043,
+    "mean_assertions": 2.043
+  },
+  "tests": [
+    {
+      "file": "tests/test_binary_sensors.py",
+      "name": "test_race_week_sensor_is_on",
+      "start": 135,
+      "end": 153,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "TYPE_ONLY",
+          "line": 151,
+          "code": "assert isinstance(sensor.is_on, bool)"
+        },
+        {
+          "kind": "STRONG",
+          "line": 153,
+          "code": "assert \"days_until_next_race\" in attrs"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_binary_sensors.py",
+      "name": "test_safety_car_binary_sensor",
+      "start": 156,
+      "end": 160,
+      "label": "EXISTENCE_ONLY",
+      "weak": true,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 160,
+          "code": "assert sensor.is_on"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_config_flow.py",
+      "name": "test_step_user_strips_race_control",
+      "start": 76,
+      "end": 89,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 4,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 86,
+          "code": "assert result[\"type\"] == \"create_entry\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 87,
+          "code": "assert result[\"title\"] == \"Test\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 88,
+          "code": "assert \"flag\" not in result[\"data\"][\"enabled_sensors\"]"
+        },
+        {
+          "kind": "STRONG",
+          "line": 89,
+          "code": "assert \"safety_car\" not in result[\"data\"][\"enabled_sensors\"]"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_config_flow.py",
+      "name": "test_get_reconfigure_entry",
+      "start": 93,
+      "end": 99,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 99,
+          "code": "assert flow._get_reconfigure_entry() == 42"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_flag_safety.py",
+      "name": "test_yellow_vsc_green_sequence",
+      "start": 142,
+      "end": 146,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 146,
+          "code": "assert states == [\"yellow\", \"vsc\", \"green\"]"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_flag_safety.py",
+      "name": "test_yellow_sectors",
+      "start": 149,
+      "end": 155,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 154,
+          "code": "assert sm.state == \"yellow\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 155,
+          "code": "assert sm.active_yellow_sectors == {2}"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_flag_safety.py",
+      "name": "test_red_flag_during_vsc",
+      "start": 158,
+      "end": 165,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 3,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 163,
+          "code": "assert sm.state == \"red\""
+        },
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 164,
+          "code": "assert sm.track_red"
+        },
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 165,
+          "code": "assert not sm.vsc_active"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_flag_safety.py",
+      "name": "test_safety_car_sequence",
+      "start": 168,
+      "end": 172,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 172,
+          "code": "assert states == [True, True, False]"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_flag_safety.py",
+      "name": "test_flag_state_apply_sequence",
+      "start": 175,
+      "end": 215,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 4,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 210,
+          "code": "assert fs.apply(msgs[0]) == \"red\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 212,
+          "code": "assert fs.apply(msgs[2]) == \"vsc\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 214,
+          "code": "assert fs.apply(msgs[4]) == \"yellow\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 215,
+          "code": "assert fs.apply(msgs[5]) == \"green\""
+        }
+      ]
+    },
+    {
+      "file": "tests/test_flag_state.py",
+      "name": "test_track_red_overrides_all",
+      "start": 24,
+      "end": 31,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 3,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 27,
+          "code": "assert fs.state == \"yellow\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 29,
+          "code": "assert fs.state == \"red\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 31,
+          "code": "assert fs.state == \"red\""
+        }
+      ]
+    },
+    {
+      "file": "tests/test_flag_state.py",
+      "name": "test_sector_clear_does_not_cancel_track_red",
+      "start": 34,
+      "end": 39,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 38,
+          "code": "assert fs.track_red"
+        },
+        {
+          "kind": "STRONG",
+          "line": 39,
+          "code": "assert fs.state == \"red\""
+        }
+      ]
+    },
+    {
+      "file": "tests/test_flag_state.py",
+      "name": "test_track_clear_requires_no_yellows_for_green",
+      "start": 42,
+      "end": 49,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 47,
+          "code": "assert fs.state == \"yellow\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 49,
+          "code": "assert fs.state == \"green\""
+        }
+      ]
+    },
+    {
+      "file": "tests/test_helpers_and_rc.py",
+      "name": "test_parse_offset_and_to_utc",
+      "start": 36,
+      "end": 40,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 38,
+          "code": "assert delta.total_seconds() == 5400"
+        },
+        {
+          "kind": "STRONG",
+          "line": 40,
+          "code": "assert dt.isoformat().startswith(\"2025-01-01T11:00:00\")"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_helpers_and_rc.py",
+      "name": "test_find_next_session",
+      "start": 43,
+      "end": 61,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 60,
+          "code": "assert meeting[\"Key\"] == \"R1\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 61,
+          "code": "assert session[\"Key\"] == \"FP1\""
+        }
+      ]
+    },
+    {
+      "file": "tests/test_helpers_and_rc.py",
+      "name": "test_clean_rc_dict_and_bytes",
+      "start": 64,
+      "end": 71,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 67,
+          "code": "assert clean[\"flag\"] == \"RED\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 71,
+          "code": "assert clean_b[\"flag\"] == \"GREEN\""
+        }
+      ]
+    },
+    {
+      "file": "tests/test_live_session_bom.py",
+      "name": "test_index_with_bom",
+      "start": 96,
+      "end": 101,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 101,
+          "code": "assert result == json.loads(text.lstrip(\"\\ufeff\"))"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_race_control.py",
+      "name": "test_parse_racecontrol_returns_last_message",
+      "start": 12,
+      "end": 16,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 15,
+          "code": "assert msg[\"Message\"] == \"CLEAR IN TRACK SECTOR 3\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 16,
+          "code": "assert msg[\"id\"] == 3"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_race_control.py",
+      "name": "test_parse_racecontrol_ignores_string_keys",
+      "start": 19,
+      "end": 23,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 22,
+          "code": "assert msg[\"Message\"] == \"SECOND\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 23,
+          "code": "assert msg[\"id\"] == 5"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_sensor_utils.py",
+      "name": "test_combine_date_time",
+      "start": 137,
+      "end": 139,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 1,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 139,
+          "code": "assert s.combine_date_time(date_str, time_str) == expected"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_sensor_utils.py",
+      "name": "test_to_local_and_timezone",
+      "start": 142,
+      "end": 148,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 147,
+          "code": "assert tz == \"Europe/Stockholm\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 148,
+          "code": "assert iso.endswith(\"+02:00\")"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_sensor_utils.py",
+      "name": "test_weather_extract_and_abbr",
+      "start": 151,
+      "end": 161,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 160,
+          "code": "assert result[\"temperature\"] == 10"
+        },
+        {
+          "kind": "STRONG",
+          "line": 161,
+          "code": "assert w._abbr(90) == \"E\""
+        }
+      ]
+    },
+    {
+      "file": "tests/test_sensor_utils.py",
+      "name": "test_last_race_sensor_attrs",
+      "start": 164,
+      "end": 187,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 3,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 184,
+          "code": "assert sensor_obj.state == \"Verstappen\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 186,
+          "code": "assert attrs[\"round\"] == \"1\""
+        },
+        {
+          "kind": "STRONG",
+          "line": 187,
+          "code": "assert len(attrs[\"results\"]) == 2"
+        }
+      ]
+    },
+    {
+      "file": "tests/test_signalr.py",
+      "name": "test_async_update_flag_sensor",
+      "start": 56,
+      "end": 82,
+      "label": "STRONG",
+      "weak": false,
+      "n_assertions": 2,
+      "oracles": [
+        {
+          "kind": "STRONG",
+          "line": 81,
+          "code": "assert out[\"state\"] == \"red\""
+        },
+        {
+          "kind": "EXISTENCE_ONLY",
+          "line": 82,
+          "code": "assert out[\"attrs\"][\"track_red\"]"
+        }
+      ]
+    }
+  ]
+}

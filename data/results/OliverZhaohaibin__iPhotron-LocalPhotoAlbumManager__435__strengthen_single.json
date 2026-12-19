@@ -1,0 +1,113 @@
+{
+  "repo": "workspace/OliverZhaohaibin__iPhotron-LocalPhotoAlbumManager",
+  "base": "og-base-435",
+  "head": "og-pr-435",
+  "mode": "single",
+  "model": "sonnet",
+  "tests": [
+    {
+      "test": "test_generate_micro_thumbnail_success",
+      "file": "tests/test_utils_image_loader.py",
+      "label": "STRONG",
+      "mode": "single",
+      "score_before": 0.042,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\n'Test generating a micro thumbnail from a valid image.'\nimage_path = tmp_path / 'test.jpg'\nImage.new('RGB', (100, 50), color='blue')\nimg.save(image_path, format='JPEG')\nimage_loader.generate_micro_thumbnail(image_path)\nImage.open(BytesIO(blob))",
+          "code": "def test_generate_micro_thumbnail_success(tmp_path):\n    \"\"\"Test generating a micro thumbnail from a valid image.\"\"\"\n    image_path = tmp_path / \"test.jpg\"\n    # Create 100x50 image\n    img = Image.new(\"RGB\", (100, 50), color=\"blue\")\n    img.save(image_path, format=\"JPEG\")\n\n    blob = image_loader.generate_micro_thumbnail(image_path)\n\n    assert isinstance(blob, bytes)\n    # JPEG start-of-image and end-of-image markers\n    assert blob[:2] == b\"\\xff\\xd8\"\n    assert blob[-2:] == b\"\\xff\\xd9\"\n\n    # Verify blob is a valid JPEG\n    thumb = Image.open(BytesIO(blob))\n    assert thumb.format == \"JPEG\"\n    assert thumb.mode == \"RGB\"\n    # Verify dimensions: 100x50 -> max 16 -> 16x8\n    assert thumb.size == (16, 8)\n    # Every pixel stays solid blue, allowing for small JPEG rounding errors\n    (r_min, r_max), (g_min, g_max), (b_min, b_max) = thumb.getextrema()\n    assert 0 <= r_min <= r_max <= 5\n    assert 0 <= g_min <= g_max <= 5\n    assert 250 <= b_min <= b_max <= 255"
+        }
+      ],
+      "score_after": null,
+      "best_code": null,
+      "status": "gagal",
+      "tokens_in": 5131,
+      "tokens_out": 909,
+      "cost_usd": 0.0162681,
+      "tokens_in_raw": 2,
+      "tokens_cache_read": 3421,
+      "tokens_cache_creation": 1708,
+      "n_calls": 1
+    },
+    {
+      "test": "test_generate_micro_thumbnail_preserves_aspect_ratio",
+      "file": "tests/test_utils_image_loader.py",
+      "label": "STRONG",
+      "mode": "single",
+      "score_before": 0.042,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\n'Test that aspect ratio is preserved during scaling.'\nimage_path = tmp_path / 'tall.jpg'\nImage.new('RGB', (50, 100), color='green')\nimg.save(image_path, format='JPEG')\nimage_loader.generate_micro_thumbnail(image_path)\nImage.open(BytesIO(blob))",
+          "code": "def test_generate_micro_thumbnail_preserves_aspect_ratio(tmp_path):\n    \"\"\"Test that aspect ratio is preserved during scaling.\"\"\"\n    image_path = tmp_path / \"tall.jpg\"\n    # Create 50x100 image\n    img = Image.new(\"RGB\", (50, 100), color=\"green\")\n    img.save(image_path, format=\"JPEG\")\n\n    blob = image_loader.generate_micro_thumbnail(image_path)\n\n    assert isinstance(blob, bytes)\n    thumb = Image.open(BytesIO(blob))\n    assert thumb.format == \"JPEG\"\n    assert thumb.mode == \"RGB\"\n    # 50x100 -> max 16 -> 8x16\n    assert thumb.size == (8, 16)\n    # Solid green (0, 128, 0) content survives, allowing for JPEG rounding\n    for channel_range, expected in zip(thumb.getextrema(), (0, 128, 0)):\n        assert channel_range == pytest.approx((expected, expected), abs=4)\n"
+        }
+      ],
+      "score_after": null,
+      "best_code": null,
+      "status": "gagal",
+      "tokens_in": 5073,
+      "tokens_out": 530,
+      "cost_usd": 0.0122461,
+      "tokens_in_raw": 2,
+      "tokens_cache_read": 3421,
+      "tokens_cache_creation": 1650,
+      "n_calls": 1
+    },
+    {
+      "test": "test_generate_micro_thumbnail_converts_to_rgb",
+      "file": "tests/test_utils_image_loader.py",
+      "label": "STRONG",
+      "mode": "single",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": null,
+          "problem": "The test prefix was changed. Keep exactly these non-assertion statements in this order:\n'Test that RGBA images are converted to RGB for JPEG compatibility.'\nimage_path = tmp_path / 'alpha.png'\nImage.new('RGBA', (20, 20), color=(255, 0, 0, 128))\nimg.save(image_path, format='PNG')\nimage_loader.generate_micro_thumbnail(image_path)\nImage.open(BytesIO(blob))",
+          "code": "def test_generate_micro_thumbnail_converts_to_rgb(tmp_path):\n    \"\"\"Test that RGBA images are converted to RGB for JPEG compatibility.\"\"\"\n    image_path = tmp_path / \"alpha.png\"\n    img = Image.new(\"RGBA\", (20, 20), color=(255, 0, 0, 128))\n    img.save(image_path, format=\"PNG\")\n\n    blob = image_loader.generate_micro_thumbnail(image_path)\n\n    assert blob is not None\n    thumb = Image.open(BytesIO(blob))\n    assert thumb.mode == \"RGB\"\n    assert thumb.format == \"JPEG\"\n    assert thumb.size == (16, 16)\n    # Alpha is dropped rather than composited, so the image stays pure red (within JPEG loss).\n    low, high = zip(*thumb.getextrema())\n    assert all(abs(value - expected) <= 3 for value, expected in zip(low, (255, 0, 0)))\n    assert all(abs(value - expected) <= 3 for value, expected in zip(high, (255, 0, 0)))\n"
+        }
+      ],
+      "score_after": null,
+      "best_code": null,
+      "status": "gagal",
+      "tokens_in": 5071,
+      "tokens_out": 731,
+      "cost_usd": 0.0142481,
+      "tokens_in_raw": 2,
+      "tokens_cache_read": 3421,
+      "tokens_cache_creation": 1648,
+      "n_calls": 1
+    },
+    {
+      "test": "test_generate_micro_thumbnail_handles_io_errors",
+      "file": "tests/test_utils_image_loader.py",
+      "label": "STRONG",
+      "mode": "single",
+      "score_before": 0.0,
+      "rounds": [
+        {
+          "round": 1,
+          "ok": false,
+          "score": 0.0,
+          "problem": "Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions:\n- line 157: `if _Image is None or _ImageOps is None:`  ->  `if _Image is None and _ImageOps is None:`\n- line 157: `if _Image is None or _ImageOps is None:`  ->  `if _Image is not None or _ImageOps is None:`\n- line 157: `if _Image is None or _ImageOps is None:`  ->  `if _Image is None or _ImageOps is not None:`\n- line 161: `with _Image.open(source) as img:  # type: ignore[attr-defined]`  ->  `with _Image.open(None) as img:  # type: ignore[attr-defined]`\n- line 180: `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", source, exc_info=True)`  ->  `_LOGGER.debug(None, source, exc_info=True)`\n- line 180: `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", source, exc_info=True)`  ->  `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", None, exc_info=True)`\n- line 180: `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", source, exc_info=True)`  ->  `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", source, exc_info=None)`\n- line 180: `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", source, exc_info=True)`  ->  `_LOGGER.debug(source, exc_info=True)`\n- line 180: `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", source, exc_info=True)`  ->  `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", exc_info=True)`\n- line 180: `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", source, exc_info=True)`  ->  `_LOGGER.debug(\"Failed to generate micro thumbnail for %s\", source, )`",
+          "code": "def test_generate_micro_thumbnail_handles_io_errors(tmp_path):\n    \"\"\"Test handles file not found or invalid image gracefully.\"\"\"\n    # Pillow must be available, otherwise None would not exercise error handling.\n    assert image_loader._Image is not None\n    assert image_loader._ImageOps is not None\n\n    non_existent = tmp_path / \"ghost.jpg\"\n    blob = image_loader.generate_micro_thumbnail(non_existent)\n    assert blob is None\n    assert not non_existent.exists()\n\n    invalid_file = tmp_path / \"broken.jpg\"\n    invalid_file.write_text(\"not an image\")\n    blob = image_loader.generate_micro_thumbnail(invalid_file)\n    assert blob is None\n    assert invalid_file.read_text() == \"not an image\""
+        }
+      ],
+      "score_after": 0.0,
+      "best_code": "def test_generate_micro_thumbnail_handles_io_errors(tmp_path):\n    \"\"\"Test handles file not found or invalid image gracefully.\"\"\"\n    # Pillow must be available, otherwise None would not exercise error handling.\n    assert image_loader._Image is not None\n    assert image_loader._ImageOps is not None\n\n    non_existent = tmp_path / \"ghost.jpg\"\n    blob = image_loader.generate_micro_thumbnail(non_existent)\n    assert blob is None\n    assert not non_existent.exists()\n\n    invalid_file = tmp_path / \"broken.jpg\"\n    invalid_file.write_text(\"not an image\")\n    blob = image_loader.generate_micro_thumbnail(invalid_file)\n    assert blob is None\n    assert invalid_file.read_text() == \"not an image\"",
+      "status": "gagal",
+      "tokens_in": 5037,
+      "tokens_out": 599,
+      "cost_usd": 0.0127921,
+      "tokens_in_raw": 2,
+      "tokens_cache_read": 3421,
+      "tokens_cache_creation": 1614,
+      "n_calls": 1
+    }
+  ]
+}

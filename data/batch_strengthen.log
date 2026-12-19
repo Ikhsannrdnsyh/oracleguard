@@ -1,0 +1,243 @@
+[strengthen:single] tests/test_binary_sensors.py::test_race_week_sensor_is_on (STRONG)
+    putaran 1: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+[strengthen:single] tests/test_flag_safety.py::test_red_flag_during_vsc (STRONG)
+    putaran 1: Mutation score is 0.484, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.484)
+[strengthen:single] tests/test_flag_state.py::test_sector_clear_does_not_cancel_track_red (STRONG)
+    putaran 1: BERHASIL (score 0.521)
+[strengthen:single] tests/test_helpers_and_rc.py::test_parse_offset_and_to_utc (STRONG)
+    putaran 1: The test fails on the current implementation:
+        E   NameError: name 'timedelta' is not defined
+[strengthen:single] tests/test_helpers_and_rc.py::test_find_next_session (STRONG)
+    putaran 1: Mutation score is 0.222, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.222)
+[strengthen:single] tests/test_helpers_and_rc.py::test_clean_rc_dict_and_bytes (STRONG)
+    putaran 1: test_code harus berisi satu fungsi bernama test_clean_rc_dict_and_bytes
+[strengthen:single] tests/test_race_control.py::test_parse_racecontrol_returns_last_message (STRONG)
+    putaran 1: Mutation score is 0.25, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.25)
+[strengthen:single] tests/test_race_control.py::test_parse_racecontrol_ignores_string_keys (STRONG)
+    putaran 1: Mutation score is 0.333, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.333)
+[strengthen:single] tests/test_sensor_utils.py::test_combine_date_time (STRONG)
+    putaran 1: Mutation score is 0.261, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.261)
+[strengthen:single] tests/test_sensor_utils.py::test_to_local_and_timezone (STRONG)
+    putaran 1: Mutation score is 0.394, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.394)
+[strengthen:single] tests/test_sensor_utils.py::test_weather_extract_and_abbr (STRONG)
+    putaran 1: BERHASIL (score 0.728)
+[strengthen:single] tests/test_sensor_utils.py::test_last_race_sensor_attrs (STRONG)
+    putaran 1: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+
+test                         label            sebelum sesudah putaran  status
+test_race_week_sensor_is_on  STRONG               0.0    None       1  gagal
+test_red_flag_during_vsc     STRONG             0.469   0.484       1  membaik
+test_sector_clear_does_not_cancel_track_red STRONG             0.438   0.521       1  berhasil
+test_parse_offset_and_to_utc STRONG             0.357    None       1  gagal
+test_find_next_session       STRONG               0.0   0.222       1  membaik
+test_clean_rc_dict_and_bytes STRONG             0.092    None       1  gagal
+test_parse_racecontrol_returns_last_message STRONG              0.25    0.25       1  gagal
+test_parse_racecontrol_ignores_string_keys STRONG             0.333   0.333       1  gagal
+test_combine_date_time       STRONG             0.261   0.261       1  gagal
+test_to_local_and_timezone   STRONG             0.048   0.394       1  membaik
+test_weather_extract_and_abbr STRONG             0.101   0.728       1  berhasil
+test_last_race_sensor_attrs  STRONG               0.0    None       1  gagal
+token: input 72352, output 7131
+[strengthen:loop] tests/test_binary_sensors.py::test_race_week_sensor_is_on (STRONG)
+    putaran 1: Mutation score is 0.426, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.426)
+    putaran 2: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+    putaran 3: Mutation score is 0.426, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.426)
+[strengthen:loop] tests/test_flag_safety.py::test_red_flag_during_vsc (STRONG)
+    putaran 1: Mutation score is 0.484, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.484)
+    putaran 2: Mutation score is 0.391, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.391)
+    putaran 3: BERHASIL (score 0.85)
+[strengthen:loop] tests/test_flag_state.py::test_sector_clear_does_not_cancel_track_red (STRONG)
+    putaran 1: BERHASIL (score 0.521)
+[strengthen:loop] tests/test_helpers_and_rc.py::test_parse_offset_and_to_utc (STRONG)
+    putaran 1: Mutation score is 0.385, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.385)
+    putaran 2: BERHASIL (score 0.929)
+[strengthen:loop] tests/test_helpers_and_rc.py::test_find_next_session (STRONG)
+    putaran 1: Mutation score is 0.222, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.222)
+    putaran 2: Mutation score is 0.286, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.286)
+    putaran 3: BERHASIL (score 0.531)
+[strengthen:loop] tests/test_helpers_and_rc.py::test_clean_rc_dict_and_bytes (STRONG)
+    putaran 1: Mutation score is 0.278, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.278)
+    putaran 2: The test fails on the current implementation:
+        E   AssertionError: assert '2025-01-01T00:00:00' == '2025-01-01T00:00:00+00:00'
+        E
+        E     - 2025-01-01T00:00:00+00:00
+        E     ?                    ------
+    putaran 3: Mutation score is 0.273, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.273)
+[strengthen:loop] tests/test_race_control.py::test_parse_racecontrol_returns_last_message (STRONG)
+    putaran 1: Mutation score is 0.25, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.25)
+    putaran 2: BERHASIL (score 1.0)
+[strengthen:loop] tests/test_race_control.py::test_parse_racecontrol_ignores_string_keys (STRONG)
+    putaran 1: Mutation score is 0.333, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.333)
+    putaran 2: BERHASIL (score 1.0)
+[strengthen:loop] tests/test_sensor_utils.py::test_combine_date_time (STRONG)
+    putaran 1: Mutation score is 0.261, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.261)
+    putaran 2: BERHASIL (score 0.696)
+[strengthen:loop] tests/test_sensor_utils.py::test_to_local_and_timezone (STRONG)
+    putaran 1: Mutation score is 0.394, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.394)
+    putaran 2: BERHASIL (score 0.848)
+[strengthen:loop] tests/test_sensor_utils.py::test_weather_extract_and_abbr (STRONG)
+    putaran 1: BERHASIL (score 0.728)
+[strengthen:loop] tests/test_sensor_utils.py::test_last_race_sensor_attrs (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+    putaran 2: BERHASIL (score 1.0)
+
+test                         label            sebelum sesudah putaran  status
+test_race_week_sensor_is_on  STRONG               0.0   0.426       3  membaik
+test_red_flag_during_vsc     STRONG             0.469    0.85       3  berhasil
+test_sector_clear_does_not_cancel_track_red STRONG             0.438   0.521       1  berhasil
+test_parse_offset_and_to_utc STRONG             0.357   0.929       2  berhasil
+test_find_next_session       STRONG               0.0   0.531       3  berhasil
+test_clean_rc_dict_and_bytes STRONG             0.092   0.278       3  membaik
+test_parse_racecontrol_returns_last_message STRONG              0.25     1.0       2  berhasil
+test_parse_racecontrol_ignores_string_keys STRONG             0.333     1.0       2  berhasil
+test_combine_date_time       STRONG             0.261   0.696       2  berhasil
+test_to_local_and_timezone   STRONG             0.048   0.848       2  berhasil
+test_weather_extract_and_abbr STRONG             0.101   0.728       1  berhasil
+test_last_race_sensor_attrs  STRONG               0.0     1.0       2  berhasil
+token: input 380393, output 23764
+[strengthen:single] tests/context/test_tiprovider_kql.py::test_sentinel_ti_provider (STRONG)
+    putaran 1: Mutation score is 0.088, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.088)
+
+test                         label            sebelum sesudah putaran  status
+test_sentinel_ti_provider    STRONG             0.088   0.088       1  gagal
+token: input 119703, output 1655
+[strengthen:loop] tests/context/test_tiprovider_kql.py::test_sentinel_ti_provider (STRONG)
+    putaran 1: Mutation score is 0.088, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.088)
+    putaran 2: The test fails on the current implementation:
+    putaran 3: Mutation score is 0.088, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.088)
+
+test                         label            sebelum sesudah putaran  status
+test_sentinel_ti_provider    STRONG             0.088   0.088       3  gagal
+token: input 126867, output 5401
+[strengthen:single] tests/test_utils_image_loader.py::test_generate_micro_thumbnail_success (STRONG)
+    putaran 1: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+[strengthen:single] tests/test_utils_image_loader.py::test_generate_micro_thumbnail_preserves_aspect_ratio (STRONG)
+    putaran 1: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+[strengthen:single] tests/test_utils_image_loader.py::test_generate_micro_thumbnail_converts_to_rgb (STRONG)
+    putaran 1: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+[strengthen:single] tests/test_utils_image_loader.py::test_generate_micro_thumbnail_handles_io_errors (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+
+test                         label            sebelum sesudah putaran  status
+test_generate_micro_thumbnail_success STRONG             0.042    None       1  gagal
+test_generate_micro_thumbnail_preserves_aspect_ratio STRONG             0.042    None       1  gagal
+test_generate_micro_thumbnail_converts_to_rgb STRONG               0.0    None       1  gagal
+test_generate_micro_thumbnail_handles_io_errors STRONG               0.0     0.0       1  gagal
+token: input 20312, output 2769
+[strengthen:loop] tests/test_utils_image_loader.py::test_generate_micro_thumbnail_success (STRONG)
+    putaran 1: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+    putaran 2: Mutation score is 0.042, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.042)
+    putaran 3: Mutation score is 0.042, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.042)
+[strengthen:loop] tests/test_utils_image_loader.py::test_generate_micro_thumbnail_preserves_aspect_ratio (STRONG)
+    putaran 1: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+    putaran 2: Mutation score is 0.042, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.042)
+    putaran 3: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+[strengthen:loop] tests/test_utils_image_loader.py::test_generate_micro_thumbnail_converts_to_rgb (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+    putaran 2: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+    putaran 3: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+[strengthen:loop] tests/test_utils_image_loader.py::test_generate_micro_thumbnail_handles_io_errors (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+    putaran 2: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+    putaran 3: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+
+test                         label            sebelum sesudah putaran  status
+test_generate_micro_thumbnail_success STRONG             0.042   0.042       3  gagal
+test_generate_micro_thumbnail_preserves_aspect_ratio STRONG             0.042   0.042       3  gagal
+test_generate_micro_thumbnail_converts_to_rgb STRONG               0.0     0.0       3  gagal
+test_generate_micro_thumbnail_handles_io_errors STRONG               0.0     0.0       3  gagal
+token: input 67298, output 11354
+[strengthen:single] tests/unit/test_dx_wizard.py::test_check_embedding_openrouter_not_installed (STRONG)
+    putaran 1: Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.198)
+[strengthen:single] tests/unit/test_dx_wizard.py::test_check_embedding_openai_not_installed_uses_embeddings_extra (STRONG)
+    putaran 1: Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.198)
+[strengthen:single] tests/unit/test_embedding_provider.py::test_openrouter_provider_valid (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+[strengthen:single] tests/unit/test_embedding_provider.py::test_requires_api_key (STRONG)
+    putaran 1: Mutation score is 0.118, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.118)
+[strengthen:single] tests/unit/test_embedding_provider.py::test_accepts_openrouter_env_key (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+[strengthen:single] tests/unit/test_embedding_provider.py::test_defaults (STRONG)
+    putaran 1: Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.241)
+[strengthen:single] tests/unit/test_embedding_provider.py::test_dimension_known_model (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+[strengthen:single] tests/unit/test_embedding_provider.py::test_embed_with_mock_client (STRONG)
+    putaran 1: Mutation score is 0.212, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.212)
+[strengthen:single] tests/unit/test_embedding_provider.py::test_openrouter_in_valid_providers (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+[strengthen:single] tests/unit/test_embedding_provider.py::test_factory_creates_openrouter_provider (STRONG)
+    putaran 1: Mutation score is 0.135, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.135)
+
+test                         label            sebelum sesudah putaran  status
+test_check_embedding_openrouter_not_installed STRONG             0.067   0.198       1  membaik
+test_check_embedding_openai_not_installed_uses_embeddings_extra STRONG             0.065   0.198       1  membaik
+test_openrouter_provider_valid STRONG               0.0     0.0       1  gagal
+test_requires_api_key        STRONG             0.118   0.118       1  gagal
+test_accepts_openrouter_env_key STRONG               0.0     0.0       1  gagal
+test_defaults                STRONG             0.241   0.241       1  gagal
+test_dimension_known_model   STRONG               0.0     0.0       1  gagal
+test_embed_with_mock_client  STRONG             0.212   0.212       1  gagal
+test_openrouter_in_valid_providers STRONG               0.0     0.0       1  gagal
+test_factory_creates_openrouter_provider STRONG              0.15   0.135       1  gagal
+token: input 274059, output 5536
+[strengthen:loop] tests/unit/test_dx_wizard.py::test_check_embedding_openrouter_not_installed (STRONG)
+    putaran 1: Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.198)
+    putaran 2: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+    putaran 3: Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.198)
+[strengthen:loop] tests/unit/test_dx_wizard.py::test_check_embedding_openai_not_installed_uses_embeddings_extra (STRONG)
+    putaran 1: Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.198)
+    putaran 2: Mutation score is 0.198, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.198)
+    putaran 3: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+[strengthen:loop] tests/unit/test_embedding_provider.py::test_openrouter_provider_valid (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+    putaran 2: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+    putaran 3: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+[strengthen:loop] tests/unit/test_embedding_provider.py::test_requires_api_key (STRONG)
+    putaran 1: Mutation score is 0.118, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.118)
+    putaran 2: Mutation score is 0.118, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.118)
+    putaran 3: Mutation score is 0.118, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.118)
+[strengthen:loop] tests/unit/test_embedding_provider.py::test_accepts_openrouter_env_key (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+    putaran 2: Mutation score is None, below 0.5. These injected bugs were NOT detected by your assertions:
+    putaran 3: Mutation score is 0.269, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.269)
+[strengthen:loop] tests/unit/test_embedding_provider.py::test_defaults (STRONG)
+    putaran 1: Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.241)
+    putaran 2: Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.241)
+    putaran 3: Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.241)
+[strengthen:loop] tests/unit/test_embedding_provider.py::test_dimension_known_model (STRONG)
+    putaran 1: Mutation score is 0.103, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.103)
+    putaran 2: Mutation score is 0.241, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.241)
+    putaran 3: Mutation score is 0.414, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.414)
+[strengthen:loop] tests/unit/test_embedding_provider.py::test_embed_with_mock_client (STRONG)
+    putaran 1: Mutation score is 0.212, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.212)
+    putaran 2: Mutation score is 0.212, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.212)
+    putaran 3: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+[strengthen:loop] tests/unit/test_embedding_provider.py::test_openrouter_in_valid_providers (STRONG)
+    putaran 1: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+    putaran 2: The test prefix was changed. Keep exactly these non-assertion statements in this order:
+    putaran 3: Mutation score is 0.0, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.0)
+[strengthen:loop] tests/unit/test_embedding_provider.py::test_factory_creates_openrouter_provider (STRONG)
+    putaran 1: Mutation score is 0.135, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.135)
+    putaran 2: Mutation score is 0.222, below 0.5. These injected bugs were NOT detected by your assertions: (score 0.222)
+    putaran 3: test_code harus berisi satu fungsi bernama test_factory_creates_openrouter_provider
+
+test                         label            sebelum sesudah putaran  status
+test_check_embedding_openrouter_not_installed STRONG             0.067   0.198       3  membaik
+test_check_embedding_openai_not_installed_uses_embeddings_extra STRONG             0.065   0.198       3  membaik
+test_openrouter_provider_valid STRONG               0.0     0.0       3  gagal
+test_requires_api_key        STRONG             0.118   0.118       3  gagal
+test_accepts_openrouter_env_key STRONG               0.0   0.269       3  membaik
+test_defaults                STRONG             0.241   0.241       3  gagal
+test_dimension_known_model   STRONG               0.0   0.414       3  membaik
+test_embed_with_mock_client  STRONG             0.212   0.212       3  gagal
+test_openrouter_in_valid_providers STRONG               0.0     0.0       3  gagal
+test_factory_creates_openrouter_provider STRONG              0.15   0.222       3  membaik
+token: input 625439, output 24574
+[1/4] Nicxe__f1_sensor__80 strengthen_single
+[1/4] Nicxe__f1_sensor__80 strengthen_loop
+[2/4] microsoft__msticpy__870 strengthen_single
+[2/4] microsoft__msticpy__870 strengthen_loop
+[3/4] OliverZhaohaibin__iPhotron-LocalPhotoAlbumManager__435 strengthen_single
+[3/4] OliverZhaohaibin__iPhotron-LocalPhotoAlbumManager__435 strengthen_loop
+[4/4] nhadaututtheky__neural-memory__108 strengthen_single
+[4/4] nhadaututtheky__neural-memory__108 strengthen_loop
