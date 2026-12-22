@@ -9,7 +9,6 @@ Bila analysis/hasil/*.csv belum ada, skrip ini menjalankan analysis/analisis.py 
 Masukan (semuanya hasil yang sudah ada, tidak ada angka yang dikarang):
     analysis/hasil/rq1_per_test.csv      ditulis oleh analysis/analisis.py
     analysis/hasil/rq2_per_test.csv      ditulis oleh analysis/analisis.py
-    analysis/penilaian_manual.csv        isian dua penilai
     data/results/*__verify.json          untuk jumlah bunuhan mutant (gambar prefix)
 
 Keluaran: analysis/gambar/*.png (300 dpi) dan analysis/gambar/*.pdf (vektor).
@@ -68,7 +67,7 @@ NAMA_PR = {
 }
 
 # palet: tiga slot pertama palet kategorikal default (sudah lolos uji buta warna)
-BIRU = "#257de0"     # loop, skor akhir, penilai
+BIRU = "#257de0"     # loop, skor akhir
 ORANYE = "#f47230"   # single, test lemah
 HIJAU = "#00b894"
 ABU = "#9a9a9a"      # kondisi sebelum, garis acuan
@@ -309,40 +308,6 @@ def g4_prefix(rows):
     simpan(fig, "g4_prefix")
 
 
-def g5_manual(rows):
-    path = os.path.join("analysis", "penilaian_manual.csv")
-    if not os.path.exists(path):
-        print("  (lewati g5, penilaian_manual.csv tidak ada)")
-        return
-    ms = {r["test"]: r for r in rows}
-    data = [r for r in baca_csv(path) if r["ikhsan"] and r["regy"] and r["test"] in ms]
-    gt = [ms[r["test"]]["lemah"] for r in data]
-    pred = {"Penilai 1 (Ikhsan)": [r["ikhsan"] == "Lemah" for r in data],
-            "Penilai 2 (Regy)": [r["regy"] == "Lemah" for r in data],
-            "Scan": [ms[r["test"]]["scan_lemah"] for r in data]}
-    nama = list(pred)[::-1]
-    tp = [sum(p and g for p, g in zip(pred[n], gt)) for n in nama]
-    fp = [sum(p and not g for p, g in zip(pred[n], gt)) for n in nama]
-    fig, ax = plt.subplots(figsize=(7, 3.2))
-    ax.barh(nama, [sum(gt)] * len(nama), color="#eeeeee", height=0.55)
-    ax.barh(nama, tp, color=BIRU, height=0.55)
-    for y, (t, f) in enumerate(zip(tp, fp)):
-        ax.text(sum(gt) + 0.3, y, f"{t} dari {sum(gt)} tertangkap, {f} salah tandai", va="center", fontsize=9)
-    ax.set_xlim(0, sum(gt) * 1.9)
-    ax.set_xticks(range(0, sum(gt) + 1, 2))
-    ax.set_xlabel("Test lemah menurut verify yang ikut ditandai lemah")
-    ax.grid(axis="y", visible=False)
-    a = pred["Penilai 1 (Ikhsan)"]
-    b = pred["Penilai 2 (Regy)"]
-    po = sum(x == y for x, y in zip(a, b)) / len(a)
-    pa, pb = sum(a) / len(a), sum(b) / len(b)
-    pe = pa * pb + (1 - pa) * (1 - pb)
-    k = (po - pe) / (1 - pe)
-    judul(ax, "Penilaian manual pada 20 test sampel",
-          f"Kesepakatan antarpenilai {koma(100 * po, 0)}%, Cohen's kappa {koma(k, 3)}")
-    simpan(fig, "g5_penilaian_manual")
-
-
 def g6_rq2_per_test(rows):
     urut = sorted(rows, key=lambda r: (r["loop_final"], r["single_final"]))
     fig, ax = plt.subplots(figsize=(8.5, 8.5))
@@ -462,7 +427,6 @@ def main():
     g2_matriks(rq1)
     g3_roc(rq1)
     g4_prefix(rq1)
-    g5_manual(rq1)
     g6_rq2_per_test(rq2)
     g7_rq2_ringkas(rq2)
     g8_biaya(rq2)

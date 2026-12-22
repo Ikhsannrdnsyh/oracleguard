@@ -284,58 +284,11 @@ def rq2(lines):
     return rows
 
 
-# ---------- pemeriksaan manual (opsional): analysis/penilaian_manual.csv ----------
-def kappa(a, b):
-    n = len(a)
-    po = sum(x == y for x, y in zip(a, b)) / n
-    pa, pb = sum(a) / n, sum(b) / n
-    pe = pa * pb + (1 - pa) * (1 - pb)
-    return po, ((po - pe) / (1 - pe) if pe < 1 else None)
-
-
-def kappa_label(k):
-    if k is None:
-        return "-"
-    return ("buruk" if k < 0 else "sangat lemah" if k <= 0.2 else "lemah" if k <= 0.4 else "sedang" if k <= 0.6
-            else "kuat (substantial)" if k <= 0.8 else "hampir sempurna")
-
-
-def manual(included, lines):
-    path = os.path.join("analysis", "penilaian_manual.csv")
-    if not os.path.exists(path):
-        return
-    ms = {t["test"]: t for t in included}
-    rows = [r for r in csv.DictReader(open(path, encoding="utf-8")) if r["ikhsan"] and r["regy"] and r["test"] in ms]
-    a = [r["ikhsan"] == "Lemah" for r in rows]
-    b = [r["regy"] == "Lemah" for r in rows]
-    gt = [ms[r["test"]]["mutation_score"] < 0.5 for r in rows]
-    scan = [STRENGTH[ms[r["test"]]["label"]] < 3 for r in rows]
-    po, k = kappa(a, b)
-    lines += ["## Pemeriksaan manual (dua penilai)", "",
-              f"Test dinilai: {len(rows)} (sampel acak seed 42 dari test yang dianalisis); "
-              f"lemah menurut verify: {sum(gt)}.", "",
-              f"- Kesepakatan antarpenilai: {po:.0%}, Cohen's kappa = {fmt(k)} ({kappa_label(k)}, Landis & Koch 1977).", "",
-              "| Pembanding vs verify (mutation score < 0,5) | Sepakat | Kappa | Lemah tertangkap | Salah tandai lemah |",
-              "|---|---|---|---|---|"]
-    for name, x in (("Ikhsan", a), ("Regy", b), ("scan", scan)):
-        p, kk = kappa(x, gt)
-        tp = sum(u and g for u, g in zip(x, gt))
-        fp = sum(u and not g for u, g in zip(x, gt))
-        lines.append(f"| {name} | {p:.0%} | {fmt(kk)} | {tp}/{sum(gt)} | {fp} |")
-    votes = [int(u) + int(v) for u, v in zip(a, b)]
-    lines += ["", f"- AUC jumlah suara 'Lemah' (0–2) memprediksi lemah menurut verify = "
-              f"{fmt(auc(votes, gt))}; Spearman(suara, mutation score) = "
-              f"{fmt(spearman(votes, [ms[r['test']]['mutation_score'] for r in rows]))}.",
-              "- Penilai belum berpengalaman menilai test: kesepakatan antarpenilai menunjukkan rubrik bisa "
-              "dipakai konsisten, tetapi tidak menggantikan penilaian developer berpengalaman.", ""]
-
-
 def main():
     os.makedirs(OUT, exist_ok=True)
     lines = ["# Ringkasan hasil OracleGuard", ""]
     verify = load_verify()
     included = rq1(verify, lines)
-    manual(included, lines)
     rq2(lines)
     with open(os.path.join(OUT, "ringkasan.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines))
