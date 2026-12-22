@@ -26,21 +26,6 @@ AUC 0,5 berarti setara tebakan acak. Untuk AUC, skor kekuatan dan jumlah asserti
 - Dari 787 bunuhan mutant oleh test lengkap, 444 (56.4%) sudah terjadi pada versi prefix saja.
 - 9 test tampak kuat menurut mutation score biasa (raw ≥ 0,5), tetapi lemah setelah bunuhan oleh prefix dikeluarkan (mutation score < 0,5).
 
-## Pemeriksaan manual (dua penilai)
-
-Test dinilai: 20 (sampel acak seed 42 dari test yang dianalisis); lemah menurut verify: 14.
-
-- Kesepakatan antarpenilai: 90%, Cohen's kappa = 0.762 (kuat (substantial), Landis & Koch 1977).
-
-| Pembanding vs verify (mutation score < 0,5) | Sepakat | Kappa | Lemah tertangkap | Salah tandai lemah |
-|---|---|---|---|---|
-| Ikhsan | 50% | 0.138 | 5/14 | 1 |
-| Regy | 50% | 0.138 | 5/14 | 1 |
-| scan | 25% | -0.103 | 0/14 | 1 |
-
-- AUC jumlah suara 'Lemah' (0–2) memprediksi lemah menurut verify = 0.619; Spearman(suara, mutation score) = -0.462.
-- Penilai belum berpengalaman menilai test: kesepakatan antarpenilai menunjukkan rubrik bisa dipakai konsisten, tetapi tidak menggantikan penilaian developer berpengalaman.
-
 ## RQ2: penguatan assertion dengan Claude
 
 Test yang diperkuat: **27** (mutation score < 0,5 menurut verify, mutant ≥ 5).
